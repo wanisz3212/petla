@@ -368,6 +368,11 @@ nav .cta.on{box-shadow:0 0 0 2px rgba(255,154,154,.55),0 0 24px -2px rgba(224,33
 .csend svg{width:16px;height:16px}
 #chat .ok{display:none;font-size:13px;padding:9px 12px;border-radius:12px}
 #chat .ok.show{display:block}
+
+.beat .cov iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:4;background:#0b0708}
+.beat .cov .dclose{position:absolute;top:8px;right:8px;z-index:5;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:rgba(11,7,8,.8);color:#fff;font-size:12px}
+.beat.live{border-color:rgba(224,33,58,.7)}
+.beat.live .vin{animation:spinr 2.4s linear infinite!important}
 </style>
 </head>
 <body>
@@ -517,12 +522,12 @@ const PACKAGES = [
 const SPOTIFY = "https://open.spotify.com/artist/1lxpwHTPre2weWoYU3kaUk";
 const BEATSTARS = "https://www.beatstars.com/dxniek";
 const BEATS = [
-  {t:"jane", type:"Destroy Lonely + Yeat + Lancey Foux type beat", tags:["trap","yeat","lancey foux"], price:"30 $", url:"https://www.beatstars.com/beat/destroy-lonely-yeat-lancey-foux-trap-type-beat-jane-25480841"},
-  {t:"sabotage", type:"Ian + Swapa type beat", tags:["trap","swapa","ian"], price:"30 $", url:"https://www.beatstars.com/beat/ian-swapa-trap-type-beat-sabotage-25473550"},
-  {t:"frosty", type:"Dark SoundCloud trap type beat", tags:["dark","trap"], price:"30 $", url:"https://www.beatstars.com/beat/dark-soundcloud-trap-type-beat-frosty-25450834"},
-  {t:"none", type:"Sad shoegaze + trap type beat", tags:["sad","shoegaze"], price:"30 $", url:"https://www.beatstars.com/beat/sad-shoegaze-trap-type-beat-none-25427192"},
-  {t:"hooligans", type:"Soulya Boy + horror type beat", tags:["horror","soulya boy"], price:"30 $", url:"https://www.beatstars.com/beat/soulya-boy-horror-type-beat-hooligans-25379125"},
-  {t:"trust", type:"SoundCloud trap type beat", tags:["trap","dreamy"], price:"30 $", url:"https://www.beatstars.com/beat/soundcloud-trap-type-beat-trust-25347339"}
+  {t:"jane", drive:"1LUjMcmBUjDfrcBChV-EtgDZt31asZI6t", type:"Destroy Lonely + Yeat + Lancey Foux type beat", tags:["trap","yeat","lancey foux"], price:"30 $", url:"https://www.beatstars.com/beat/destroy-lonely-yeat-lancey-foux-trap-type-beat-jane-25480841"},
+  {t:"sabotage", drive:"1IL8PjL9-gmSXEhUbXLgl6vvKVYARnsxy", type:"Ian + Swapa type beat", tags:["trap","swapa","ian"], price:"30 $", url:"https://www.beatstars.com/beat/ian-swapa-trap-type-beat-sabotage-25473550"},
+  {t:"frosty", drive:"1OV1xO1B5qmjGWryJUH5kRg57wOO5e50n", type:"Dark SoundCloud trap type beat", tags:["dark","trap"], price:"30 $", url:"https://www.beatstars.com/beat/dark-soundcloud-trap-type-beat-frosty-25450834"},
+  {t:"none", drive:"18FXzeep0r-tGYd2_MU9OBhMx0UAuLCtH", type:"Sad shoegaze + trap type beat", tags:["sad","shoegaze"], price:"30 $", url:"https://www.beatstars.com/beat/sad-shoegaze-trap-type-beat-none-25427192"},
+  {t:"hooligans", drive:"14ZzluRjSvY__LihGBFGIK3hV-OsgiccO", type:"Soulya Boy + horror type beat", tags:["horror","soulya boy"], price:"30 $", url:"https://www.beatstars.com/beat/soulya-boy-horror-type-beat-hooligans-25379125"},
+  {t:"trust", drive:"1OV1xO1B5qmjGWryJUH5kRg57wOO5e50n", type:"SoundCloud trap type beat", tags:["trap","dreamy"], price:"30 $", url:"https://www.beatstars.com/beat/soundcloud-trap-type-beat-trust-25347339"}
 ];
 // =====================================================
 
@@ -636,7 +641,7 @@ document.addEventListener("click",e=>{
 const zl=n=>n.toLocaleString("pl-PL")+" zł";
 $("#pk").innerHTML=PACKAGES.map(p=>`<article class="rv"><div class="ic"><svg viewBox="0 0 48 48">${p.i}</svg></div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="pl">${p.pl.map(r=>`<div><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join("")}</div><ul>${p.li.map(l=>`<li>${esc(l)}</li>`).join("")}</ul></article>`).join("");
 const extIco='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>';
-$("#beats").innerHTML=BEATS.map((b,i)=>`<div class="beat rv"><div class="cov"><span class="num">${String(i+1).padStart(2,"0")}</span><span class="vin"></span><a class="play" href="${esc(b.url)}" target="_blank" rel="noopener" aria-label="Posłuchaj beatu ${esc(b.t)} na BeatStars">${extIco}</a></div>
+$("#beats").innerHTML=BEATS.map((b,i)=>`<div class="beat rv"><div class="cov"><span class="num">${String(i+1).padStart(2,"0")}</span><span class="vin"></span>${b.drive?`<button class="play" type="button" data-drive="${i}" aria-label="Posłuchaj beatu ${esc(b.t)}">${playIco}</button>`:`<a class="play" href="${esc(b.url)}" target="_blank" rel="noopener" aria-label="Posłuchaj beatu ${esc(b.t)} na BeatStars">${extIco}</a>`}</div>
   <div><h3>„${esc(b.t)}”</h3><small>${esc(b.type)} · prod. DXNIEK</small></div>
   <div class="bpm">${b.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
   <div class="buy"><a class="ex" href="${esc(b.url)}" target="_blank" rel="noopener">Kup · ${esc(b.price)}</a><button data-buy="${i}">Zapytaj</button></div></div>`).join("")+`<div class="bsall rv"><a class="btn fill" href="${esc(BEATSTARS)}" target="_blank" rel="noopener">Wszystkie beaty DXNIEKA na BeatStars</a></div>`;
@@ -771,6 +776,15 @@ grid.addEventListener("pointermove",e=>{const c=e.target.closest(".ci");if(!c)re
   if(act===curA)return;curA=act;links.forEach(a=>a.classList.toggle("on",a===act));
   if(act&&ul.contains(act)){pill.style.width=act.offsetWidth+"px";pill.style.transform=`translateX(${act.offsetLeft}px)`;pill.style.opacity=1}else pill.style.opacity=0};
  addEventListener("scroll",()=>{if(!tk)tk=requestAnimationFrame(upd)},{passive:true});addEventListener("resize",()=>{curA=null;upd()});upd()}
+
+// odsłuch beatów z Dysku Google (odtwarzacz w okładce)
+{const stopAll=()=>document.querySelectorAll(".beat.live").forEach(b=>{b.classList.remove("live");b.querySelector(".cov iframe")?.remove();b.querySelector(".dclose")?.remove()});
+ document.addEventListener("click",e=>{const x=e.target.closest(".dclose");if(x){e.stopPropagation();stopAll();return}
+  const p=e.target.closest("[data-drive]");if(!p)return;e.stopPropagation();const card=p.closest(".beat"),wasLive=card.classList.contains("live");try{stop()}catch(_){}stopAll();if(wasLive)return;
+  if(FRAMED){p.setAttribute("aria-label","Odsłuch działa na stronie");card.querySelector("small").textContent="Odsłuch z Dysku działa na wanisz3212.github.io/petla";return}
+  const b=BEATS[+p.dataset.drive],f=document.createElement("iframe");f.src="https://drive.google.com/file/d/"+b.drive+"/preview";f.allow="autoplay";f.title="Odsłuch: "+b.t;
+  const c=document.createElement("button");c.className="dclose";c.type="button";c.setAttribute("aria-label","Zamknij odtwarzacz");c.textContent="✕";
+  card.querySelector(".cov").append(f,c);card.classList.add("live")},true)}
 </script>
 <div id="rwt" aria-hidden="true">⟲ ZAPĘTLONE ∞</div>
 </body>
