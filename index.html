@@ -315,6 +315,12 @@ dialog[open]{animation:pop .4s cubic-bezier(.2,.8,.2,1)}
 #cur.down .ring{width:24px;height:24px;margin:-12px 0 0 -12px;border-color:var(--v);background:rgba(224,33,58,.35)}
 .ripple{animation:rip .6s ease-out forwards!important}
 #cur .ring svg text{animation:none!important}
+
+body.rew .hero,body.rew section,body.rew footer{animation:rewind 1.1s cubic-bezier(.6,0,.3,1)!important}
+@keyframes rewind{0%{transform:none;filter:none}35%{transform:rotate(-8deg) scale(.92);filter:blur(2px) hue-rotate(-30deg)}70%{transform:rotate(352deg) scale(.95);filter:blur(1px)}100%{transform:rotate(360deg);filter:none}}
+#rwt{position:fixed;left:50%;top:50%;z-index:130;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(28px,6vw,72px);color:#fff;text-shadow:0 0 30px var(--v),0 0 60px var(--v);white-space:nowrap}
+#rwt.on{animation:rwt 1.8s ease-out forwards!important}
+@keyframes rwt{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}70%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.3)}}
 </style>
 </head>
 <body>
@@ -660,6 +666,19 @@ wave();
 // spotlight na kartach
 grid.addEventListener("pointermove",e=>{const c=e.target.closest(".ci");if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")});
 }
+
+// smaczek: karta przeglądarki tęskni za pętlą
+{const T=document.title;let bt;document.addEventListener("visibilitychange",()=>{clearTimeout(bt);if(document.hidden){document.title="∞ Wróć do pętli…"}else{document.title="Wpadłeś znowu ∞";bt=setTimeout(()=>document.title=T,2200)}})}
+// smaczek: 5x klik w logo = przewiń taśmę (rewind)
+{let n=0,t;const lg=document.querySelector(".logo");lg&&lg.addEventListener("click",()=>{n++;clearTimeout(t);t=setTimeout(()=>n=0,1500);if(n<5)return;n=0;
+  const b=document.body;b.classList.remove("rew");void b.offsetWidth;b.classList.add("rew");setTimeout(()=>b.classList.remove("rew"),1200);
+  const r=document.getElementById("rwt");r.classList.remove("on");void r.offsetWidth;r.classList.add("on");
+  try{const A=new (window.AudioContext||window.webkitAudioContext)(),d=1.1,buf=A.createBuffer(1,A.sampleRate*d,A.sampleRate),ch=buf.getChannelData(0);for(let k=0;k<ch.length;k++)ch[k]=(Math.random()*2-1)*(1-k/ch.length);
+   const src=A.createBufferSource();src.buffer=buf;src.playbackRate.setValueAtTime(2.2,A.currentTime);src.playbackRate.exponentialRampToValueAtTime(.4,A.currentTime+d);
+   const f=A.createBiquadFilter();f.type="bandpass";f.Q.value=6;f.frequency.setValueAtTime(3500,A.currentTime);f.frequency.exponentialRampToValueAtTime(300,A.currentTime+d);
+   const g=A.createGain();g.gain.setValueAtTime(.0001,A.currentTime);g.gain.exponentialRampToValueAtTime(.35,A.currentTime+.05);g.gain.exponentialRampToValueAtTime(.0001,A.currentTime+d);
+   src.connect(f).connect(g).connect(A.destination);src.start();setTimeout(()=>A.close(),1500)}catch(e){}})}
 </script>
+<div id="rwt" aria-hidden="true">⟲ ZAPĘTLONE ∞</div>
 </body>
 </html>
