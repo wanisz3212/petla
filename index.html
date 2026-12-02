@@ -493,7 +493,7 @@ nav .cta.on{box-shadow:0 0 0 2px rgba(255,154,154,.55),0 0 24px -2px rgba(224,33
 .plat{position:relative;width:86%;margin:0 auto 0 0;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#2a2224 0 60%,#171012 61% 100%);box-shadow:inset 0 0 0 6px #0c0708,0 20px 40px -14px #000}
 .rec{position:absolute;inset:4%;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,#0b0708 0 1.6px,#1b1214 2px 3.4px);cursor:grab;touch-action:none;will-change:transform;box-shadow:0 0 0 2px #050304}
 .rec:active{cursor:grabbing}
-.rec .lbl{position:absolute;inset:33%;border-radius:50%;background:url(https://i.scdn.co/image/ab67616d00001e02ab486b33fab366091e048150) center/cover,linear-gradient(135deg,var(--v),var(--p));box-shadow:0 0 0 3px rgba(0,0,0,.5)}
+.rec .lbl{position:absolute;inset:33%;border-radius:50%;background:url(https://i.scdn.co/image/ab67616d00001e02c78b99421a9d122fee81dede) center/cover,linear-gradient(135deg,var(--v),var(--p));box-shadow:0 0 0 3px rgba(0,0,0,.5)}
 .rec .glint{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 30deg,rgba(255,255,255,.09) 45deg,transparent 60deg 200deg,rgba(255,255,255,.06) 215deg,transparent 230deg);pointer-events:none}
 .spindle{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:#ddd;box-shadow:0 0 0 3px #0b0708;pointer-events:none}
 .arm{position:absolute;right:4%;top:2%;width:26%;transform-origin:75% 12%;transform:rotate(-22deg);transition:transform 1s cubic-bezier(.2,1,.3,1)!important;pointer-events:none;filter:drop-shadow(0 10px 10px rgba(0,0,0,.6))}
@@ -507,7 +507,7 @@ nav .cta.on{box-shadow:0 0 0 2px rgba(255,154,154,.55),0 0 24px -2px rgba(224,33
 .eq i:nth-child(2){animation-delay:-.3s!important}.eq i:nth-child(3){animation-delay:-.6s!important}.eq i:nth-child(4){animation-delay:-.15s!important}
 @keyframes eqb{0%,100%{height:5px}50%{height:22px}}
 .dhint{position:absolute;left:50%;top:-14px;transform:translateX(-50%);white-space:nowrap;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;background:#fff;color:#130b0d;box-shadow:0 10px 30px -10px rgba(224,33,58,.8);animation:hintb 2s ease-in-out infinite!important;transition:opacity .4s!important}
-.dhint.gone{opacity:0}
+.dhint.gone{opacity:0}.deck:not(.playing) .eq i{animation-play-state:paused!important}
 @keyframes hintb{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-5px)}}
 @media(max-width:959px){.deck{width:min(360px,84vw);margin-top:40px}}
 
@@ -564,8 +564,8 @@ nav .cta.on{box-shadow:0 0 0 2px rgba(255,154,154,.55),0 0 24px -2px rgba(224,33
   <div class="deck" id="deck">
     <div class="plat"><div class="rec" id="rec"><div class="lbl"></div><i class="glint"></i></div><span class="spindle"></span></div>
     <svg class="arm" id="arm" viewBox="0 0 120 220" aria-hidden="true"><circle cx="90" cy="26" r="18" fill="#1d1214" stroke="rgba(255,154,154,.35)" stroke-width="2"/><circle cx="90" cy="26" r="7" fill="#e0213a"/><path d="M90 26 L96 150 Q97 172 78 186" fill="none" stroke="#d9cfcf" stroke-width="5" stroke-linecap="round"/><rect x="62" y="178" width="26" height="16" rx="4" transform="rotate(-38 75 186)" fill="#e0213a"/></svg>
-    <div class="dinfo"><span class="eq"><i></i><i></i><i></i><i></i></span><div><b>WDECH</b><small>pvtikozak · prod. DXNIEK</small></div><button type="button" class="dplaybtn" id="dclip">▶ Klip</button></div>
-    <div class="dhint" id="dhint">🖐 Złap płytę i skreczuj</div>
+    <div class="dinfo"><span class="eq"><i></i><i></i><i></i><i></i></span><div><b>PARANOJE</b><small>pvtikozak · prod. DXNIEK</small></div><button type="button" class="dplaybtn" id="dclip">▶ Graj</button></div>
+    <div class="dhint" id="dhint">🖐 Kliknij płytę i skreczuj</div>
   </div></div>
   <span class="scrolld" aria-hidden="true"></span>
 </header>
@@ -1072,23 +1072,35 @@ grid.addEventListener("pointermove",e=>{const c=e.target.closest(".ci");if(!c)re
  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.1});document.querySelectorAll("#social .rv").forEach(el=>io.observe(el))}
 
 // gramofon w hero: kręci się sam, można złapać i skreczować
-{const deck=document.getElementById("deck"),rec=document.getElementById("rec");if(deck&&rec){
- let ang=0,vel=0,drag=false,last=performance.now(),la=0,lt=0,A=null,src=null,g=null,BUF=null;const auto=360*33.3/60/1000;
- const mk=()=>{A=new (window.AudioContext||window.webkitAudioContext)();const sr=A.sampleRate,L=Math.floor(sr*1.6),b=A.createBuffer(1,L,sr),d=b.getChannelData(0),f0=150,F=[[730,90],[1090,110],[2440,160]],am=[];
-  for(let h=1;h<=30;h++){const f=f0*h;let a=0;for(const [c,w] of F)a+=Math.exp(-(((f-c)/w)**2)/2);am.push((a+.04)/Math.pow(h,.3))}
-  let mx=0;for(let k=0;k<L;k++){const t=k/sr,ph=2*Math.PI*f0*t;let v=0;for(let h=0;h<am.length;h++)v+=am[h]*Math.sin(ph*(h+1));v*=.7+.3*Math.sin(2*Math.PI*1.7*t);d[k]=v;mx=Math.max(mx,Math.abs(v))}for(let k=0;k<L;k++)d[k]/=mx;BUF=b;
-  g=A.createGain();g.gain.value=0;const lp=A.createBiquadFilter();lp.type="lowpass";lp.frequency.value=5000;g.connect(lp).connect(A.destination)};
- const startSrc=()=>{if(src)return;src=A.createBufferSource();src.buffer=BUF;src.loop=true;src.connect(g);src.start()};
+{const deck=document.getElementById("deck"),rec=document.getElementById("rec"),btn=document.getElementById("dclip"),hint=document.getElementById("dhint");if(deck&&rec){
+ const auto=360*33.3/60/1000;let ang=0,vel=0,drag=false,last=performance.now(),la=0,lt=0,moved=0;
+ let A=null,g=null,FW=null,RV=null,dur=0,pos=0,src=null,dir=0,playing=false,loading=null;
+ const load=()=>loading||(loading=(async()=>{A=A||new (window.AudioContext||window.webkitAudioContext)();btn.textContent="…";
+  const ab=await fetch("paranoje.mp3").then(r=>r.arrayBuffer());const b=await new Promise((ok,no)=>A.decodeAudioData(ab,ok,no));
+  const n=b.length,ch=b.numberOfChannels,f=A.createBuffer(1,n,b.sampleRate),r=A.createBuffer(1,n,b.sampleRate),fd=f.getChannelData(0),rd=r.getChannelData(0);
+  const c0=b.getChannelData(0),c1=ch>1?b.getChannelData(1):c0;for(let k=0;k<n;k++)fd[k]=(c0[k]+c1[k])*.5;for(let k=0;k<n;k++)rd[k]=fd[n-1-k];
+  FW=f;RV=r;dur=b.duration;g=A.createGain();g.gain.value=0;g.connect(A.destination);ui()})().catch(e=>{loading=null;btn.textContent="▶ Graj";console.warn(e)}));
+ const kill=()=>{if(src){try{src.stop()}catch(_){}src.disconnect();src=null}dir=0};
+ const setRate=r=>{if(!FW)return;const d=r>=0?1:-1,ar=Math.abs(r);
+  if(ar<.02){if(src)src.playbackRate.setValueAtTime(.02,A.currentTime);return}
+  if(!src||d!==dir){kill();src=A.createBufferSource();src.buffer=d>0?FW:RV;src.loop=true;src.connect(g);src.playbackRate.value=Math.min(4,ar);src.start(0,d>0?pos:Math.max(0,dur-pos));dir=d}
+  else src.playbackRate.setValueAtTime(Math.min(4,ar),A.currentTime)};
+ const vol=()=>{if(!g)return;const ar=Math.abs(vel/auto),on=drag||playing;g.gain.setTargetAtTime(on?Math.min(1,drag?ar*1.1:1):0,A.currentTime,on?.012:.06)};
+ const ui=()=>{btn.textContent=playing?"❚❚ Pauza":"▶ Graj";deck.classList.toggle("playing",playing)};
+ const toggle=async()=>{await load();if(!FW)return;A.resume();playing=!playing;if(playing)vel=Math.max(vel,auto*.15);ui();vol()};
  const center=()=>{const r=rec.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};
  const angAt=e=>{const [cx,cy]=center();return Math.atan2(e.clientY-cy,e.clientX-cx)*180/Math.PI};
- rec.addEventListener("pointerdown",e=>{e.preventDefault();rec.setPointerCapture(e.pointerId);drag=true;la=angAt(e);lt=performance.now();deck.classList.add("on");document.getElementById("dhint").classList.add("gone");
-  try{if(!A)mk();A.resume();startSrc()}catch(_){}});
- rec.addEventListener("pointermove",e=>{if(!drag)return;const a=angAt(e),now=performance.now();let d=a-la;if(d>180)d-=360;if(d<-180)d+=360;const dt=Math.max(1,now-lt);ang+=d;vel=d/dt;la=a;lt=now;
-  if(A&&g&&src){const sp=Math.abs(vel)/auto;src.playbackRate.setTargetAtTime(Math.max(.05,Math.min(3.5,sp)),A.currentTime,.01);g.gain.setTargetAtTime(Math.min(.9,sp*.45),A.currentTime,.012)}});
- const rel=()=>{if(!drag)return;drag=false;if(A&&g)g.gain.setTargetAtTime(0,A.currentTime,.05)};rec.addEventListener("pointerup",rel);rec.addEventListener("pointercancel",rel);
- const loop=now=>{const dt=Math.min(64,now-last);last=now;if(!drag){vel+=(auto-vel)*Math.min(1,dt/350);ang+=vel*dt}rec.style.transform=`rotate(${ang}deg)`;requestAnimationFrame(loop)};requestAnimationFrame(loop);
+ const adv=(r,dt)=>{if(!dur)return;pos+=r*dt/1000;pos=((pos%dur)+dur)%dur};
+ rec.addEventListener("pointerdown",e=>{e.preventDefault();rec.setPointerCapture(e.pointerId);drag=true;moved=0;la=angAt(e);lt=performance.now();vel=0;deck.classList.add("on");hint.classList.add("gone");load().then(()=>{if(A)A.resume()})});
+ rec.addEventListener("pointermove",e=>{if(!drag)return;const a=angAt(e),now=performance.now();let d=a-la;if(d>180)d-=360;if(d<-180)d+=360;const dt=Math.max(1,now-lt);ang+=d;moved+=Math.abs(d);
+  const v=d/dt;vel=vel*.35+v*.65;adv(d/dt/auto,dt);la=a;lt=now;setRate(vel/auto);vol()});
+ const rel=()=>{if(!drag)return;drag=false;if(moved<4)toggle();vol()};rec.addEventListener("pointerup",rel);rec.addEventListener("pointercancel",rel);
+ const loop=now=>{const dt=Math.min(64,now-last);last=now;
+  if(drag){if(now-lt>60){vel*=.6;setRate(vel/auto);vol()}}
+  else{const tgt=auto;vel+=(tgt-vel)*Math.min(1,dt/(playing?260:350));ang+=vel*dt;if(playing){adv(vel/auto,dt);setRate(vel/auto)}else if(src&&g&&g.gain.value<.002)kill()}
+  rec.style.transform=`rotate(${ang}deg)`;requestAnimationFrame(loop)};requestAnimationFrame(loop);
  setTimeout(()=>deck.classList.add("on"),1400);
- document.getElementById("dclip").onclick=()=>{const n=document.getElementById("nowosc");n.scrollIntoView({behavior:"smooth"});setTimeout(()=>document.getElementById("ov")?.click(),900)}}
+ btn.onclick=toggle}
  // liczniki w hero
  if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll("[data-count]").forEach(el=>{el.textContent="0";const to=+el.dataset.count,t0=performance.now()+1400;const st=now=>{const k=Math.min(1,Math.max(0,(now-t0)/1200));el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)})}
 </script>
