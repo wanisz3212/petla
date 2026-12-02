@@ -511,17 +511,29 @@ nav .cta.on{box-shadow:0 0 0 2px rgba(255,154,154,.55),0 0 24px -2px rgba(224,33
 @keyframes hintb{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-5px)}}
 @media(max-width:959px){.deck{width:min(360px,84vw);margin-top:40px}}
 
-#wers .qcard{position:relative;max-width:780px;margin:0 auto;padding:44px clamp(22px,5vw,56px) 30px;border-radius:28px;background:radial-gradient(120% 140% at 0% 0%,rgba(224,33,58,.18),transparent 55%),var(--glass);border:1px solid var(--line);overflow:hidden;text-align:center}
-#wers .qmark{position:absolute;top:-6px;left:20px;font:800 110px/1 Unbounded,sans-serif;color:var(--v);opacity:.22;pointer-events:none}
-#wers .qtxt{font:600 clamp(20px,3vw,30px)/1.35 Unbounded,sans-serif;color:#fff;min-height:3.2em;display:flex;align-items:center;justify-content:center;margin:0}
-#wers .qtxt.sh{animation:qsh .45s}
 @keyframes qsh{0%{filter:blur(8px);opacity:0;transform:translateY(8px)}100%{filter:none;opacity:1;transform:none}}
-#wers .qfoot{display:flex;justify-content:center;gap:12px;margin:14px 0 22px;color:var(--l);font-weight:700;font-size:14px}
-#wers .qn{color:var(--mut);font-weight:500}
-#wers .qbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-#wers .qcopy{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:12px 20px;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
-#wers .qcopy:hover{border-color:var(--l)}
-#wers #qgo.spin{pointer-events:none;opacity:.8}
+
+.qbox{display:flex;align-items:center;gap:14px;margin-top:30px;max-width:560px;padding:12px 14px 12px 12px;border-radius:22px;background:linear-gradient(135deg,rgba(224,33,58,.16),rgba(255,255,255,.035));border:1px solid rgba(255,154,154,.18);text-align:left;opacity:0;animation:fade 1s 1.4s forwards}
+.qbox #qgo{flex:none;width:54px;height:54px;border-radius:16px;border:0;background:linear-gradient(135deg,var(--v),var(--p));font-size:26px;cursor:pointer;box-shadow:0 10px 30px -10px rgba(224,33,58,.8);transition:transform .2s}
+.qbox #qgo:hover{transform:rotate(-12deg) scale(1.06)}
+.qbox #qgo.spin{animation:dice .5s linear infinite!important}
+@keyframes dice{to{transform:rotate(360deg)}}
+.qbox .qb{flex:1;min-width:0}
+.qbox small{display:block;color:var(--l);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.qbox .qtxt{margin:3px 0 0;font:600 15.5px/1.35 Unbounded,sans-serif;color:#fff;max-width:none;opacity:1;animation:none}
+.qbox .qtxt.sh{animation:qsh .45s!important}
+.qbox .qby{display:block;margin-top:4px;color:var(--mut);font-size:12.5px}
+.qbox .qby:empty{display:none}
+.qbox .qcopy{flex:none;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--mut);cursor:pointer;font-size:16px}
+.qbox .qcopy:hover{color:#fff;border-color:var(--l)}
+@media(max-width:959px){.qbox{margin-left:auto;margin-right:auto}}
+@media(min-width:960px){
+ .hero{padding:104px max(5vw,16px) 56px}
+ .hero h1{font-size:clamp(46px,5.2vw,82px);white-space:nowrap}
+ .hero .in{gap:56px}
+ .deck{width:min(430px,38vw,calc((100svh - 190px)/1.12))}
+ .halo{left:calc(50% + min(1240px,90vw)*.27 + 13px);top:52%;transform:translate(-50%,-50%);width:min(760px,62vw);opacity:.16}
+}
 </style>
 </head>
 <body>
@@ -546,7 +558,7 @@ nav .cta.on{box-shadow:0 0 0 2px rgba(255,154,154,.55),0 0 24px -2px rgba(224,33
     <span class="tag2">DXNIEK · pvtikozak · Młody Tomek</span>
     <p>PĘTLA to DXNIEK, pvtikozak i Młody Tomek: beaty na sprzedaż i na zamówienie, produkcja oraz mix i mastering. Wszystko w jednym miejscu.</p>
     <div class="btns"><a class="btn fill" href="#beaty">Posłuchaj beatów</a><a class="btn" href="#kontakt">Zamów mix / beat</a></div>
-    <div class="hstats"><div><b data-count="12">12</b><span>numerów na Spotify</span></div><div><b data-count="3">3</b><span>artystów w składzie</span></div><div><b>od <i data-count="30">30</i> $</b><span>licencja na beat</span></div></div>
+    <div class="qbox" id="qcard"><button type="button" id="qgo" aria-label="Losuj wers">🎲</button><div class="qb"><small>Losuj wers z pętli</small><p class="qtxt" id="qtxt">Kliknij kostkę i wylosuj wers.</p><span class="qby" id="qby"></span></div><button type="button" class="qcopy" id="qcopy" aria-label="Kopiuj wers">⧉</button></div>
   </div>
   <div class="deck" id="deck">
     <div class="plat"><div class="rec" id="rec"><div class="lbl"></div><i class="glint"></i></div><span class="spindle"></span></div>
@@ -616,17 +628,6 @@ nav .cta.on{box-shadow:0 0 0 2px rgba(255,154,154,.55),0 0 24px -2px rgba(224,33
   <div class="wrap">
     <div class="head rv"><div><h2>Obserwuj <span class="grad">nas</span></h2><p>Kulisy, zajawki i premiery wrzucamy najpierw na Insta.</p></div></div>
     <div class="sgrid" id="sgrid"></div>
-  </div>
-</section>
-<section class="band" id="wers">
-  <div class="wrap">
-    <div class="head rv in"><div><h2>Losuj <span class="grad">wers</span></h2><p>Kliknij i wylosuj punchline prosto z pętli.</p></div></div>
-    <div class="qcard" id="qcard">
-      <div class="qmark">„</div>
-      <p class="qtxt" id="qtxt">Kliknij przycisk i wylosuj swój wers.</p>
-      <div class="qfoot"><span class="qby" id="qby">PĘTLA</span><span class="qn" id="qn"></span></div>
-      <div class="qbtns"><button type="button" class="btn fill" id="qgo">🎲 Losuj wers</button><button type="button" class="qcopy" id="qcopy">Kopiuj</button></div>
-    </div>
   </div>
 </section>
 <section class="band" id="uslugi">
@@ -1092,11 +1093,12 @@ grid.addEventListener("pointermove",e=>{const c=e.target.closest(".ci");if(!c)re
 </script>
 <div id="rwt" aria-hidden="true">⟲ ZAPĘTLONE ∞</div>
 <script>
-{const Q=["Kręcę się w kółko, ale za każdym razem wyżej.","Nie gonię trendów, trendy biorą numer ode mnie.","Z bloku na scenę jedną pętlą.","Mam mało czasu, więc każdy wers waży jak cegła.","Cisza w głowie dopiero, gdy leci bit.","Ja nie mam planu B, mam drugi werset.","Nikt nie dał mi klucza, więc sam zrobiłem drzwi.","Zamiast gadać, nagrywam. Zamiast czekać, wydaję.","Na starcie zero, na końcu cała ekipa.","Wdech, wydech, osiem taktów i jestem wolny.","Mówią, że to tylko muzyka. Dla mnie to tlen.","Bit się zapętla, a ja się nie zatrzymuję.","Każda porażka to sampel na następny hit.","Nie liczę lajków, liczę ludzi, co zostali.","Paranoje w głowie, spokój na majku.","Miasto śpi, a studio świeci jak latarnia.","Jeden mikrofon, trzech ziomków, zero wymówek.","Nie znam drogi na skróty, znam tylko pętlę.","Gdy brakuje słów, mówi za mnie 808.","Wczoraj marzenie, dziś plik w folderze, jutro premiera.","Lepiej szczerze i ciszej, niż głośno i obok.","To nie szczęście, to setki nocy przy kompie.","Zapisuję dni w zeszycie, żeby nie zgubić siebie.","Nawet jak spadam, to w rytm."];
-const t=document.getElementById("qtxt"),n=document.getElementById("qn"),g=document.getElementById("qgo"),c=document.getElementById("qcopy");if(t&&g){let last=-1;
+{const Q=["Kręcę się w kółko, ale za każdym razem wyżej.","Nie gonię trendów, trendy biorą numer ode mnie.","Z bloku na scenę jedną pętlą.","Mam mało czasu, więc każdy wers waży jak cegła.","Cisza w głowie dopiero, gdy leci bit.","Ja nie mam planu B, mam drugi werset.","Nikt nie dał mi klucza, więc sam zrobiłem drzwi.","Zamiast gadać, nagrywam. Zamiast czekać, wydaję.","Na starcie zero, na końcu cała ekipa.","Wdech, wydech, osiem taktów i jestem wolny.","Mówią, że to tylko muzyka. Dla mnie to tlen.","Bit się zapętla, a ja się nie zatrzymuję.","Każda porażka to sampel na następny hit.","Nie liczę lajków, liczę ludzi, co zostali.","Paranoje w głowie, spokój na majku.","Miasto śpi, a studio świeci jak latarnia.","Jeden mikrofon, trzech ziomków, zero wymówek.","Nie znam drogi na skróty, znam tylko pętlę.","Gdy brakuje słów, mówi za mnie 808.","Wczoraj marzenie, dziś plik w folderze, jutro premiera.","Lepiej szczerze i ciszej, niż głośno i obok.","To nie szczęście, to setki nocy przy kompie.","Zapisuję dni w zeszycie, żeby nie zgubić siebie.","Nawet jak spadam, to w rytm."].map(x=>Array.isArray(x)?x:[x,"PĘTLA"]);
+/* format: ["wers","kto nawinął","numer"] */
+const t=document.getElementById("qtxt"),by=document.getElementById("qby"),g=document.getElementById("qgo"),c=document.getElementById("qcopy");if(t&&g){let last=-1;
 const pick=()=>{let i;do{i=Math.floor(Math.random()*Q.length)}while(i===last&&Q.length>1);return last=i};
-g.addEventListener("click",()=>{g.classList.add("spin");let k=0;const iv=setInterval(()=>{t.textContent=Q[Math.floor(Math.random()*Q.length)];if(++k>9){clearInterval(iv);const i=pick();t.textContent="„"+Q[i]+"”";n.textContent="#"+String(i+1).padStart(2,"0")+" / "+Q.length;t.classList.remove("sh");void t.offsetWidth;t.classList.add("sh");g.classList.remove("spin");g.textContent="🎲 Losuj jeszcze raz"}},55)});
-c.addEventListener("click",()=>{const v=t.textContent+" PĘTLA";(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>{c.textContent="Skopiowane ✓";setTimeout(()=>c.textContent="Kopiuj",1500)}).catch(()=>{})})}}
+g.addEventListener("click",()=>{if(g.classList.contains("spin"))return;g.classList.add("spin");let k=0;const iv=setInterval(()=>{t.textContent=Q[Math.floor(Math.random()*Q.length)][0];if(++k>9){clearInterval(iv);const q=Q[pick()];t.textContent="„"+q[0]+"”";by.textContent="nawinął: "+q[1]+(q[2]?" · „"+q[2]+"”":"");t.classList.remove("sh");void t.offsetWidth;t.classList.add("sh");g.classList.remove("spin")}},55)});
+c.addEventListener("click",()=>{const v=t.textContent+(by.textContent?" ("+by.textContent+")":"");(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>{c.textContent="✓";setTimeout(()=>c.textContent="⧉",1500)}).catch(()=>{})})}}
 </script>
 </body>
 </html>
