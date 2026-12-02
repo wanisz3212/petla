@@ -641,7 +641,7 @@ $("#beats").innerHTML=BEATS.map((b,i)=>`<div class="beat rv"><div class="cov"><s
   <div class="bpm">${b.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
   <div class="buy"><a class="ex" href="${esc(b.url)}" target="_blank" rel="noopener">Kup · ${esc(b.price)}</a><button data-buy="${i}">Zapytaj</button></div></div>`).join("")+`<div class="bsall rv"><a class="btn fill" href="${esc(BEATSTARS)}" target="_blank" rel="noopener">Wszystkie beaty DXNIEKA na BeatStars</a></div>`;
 // pływający czat-formularz
-const CONTACT_EMAIL="";
+const CONTACT_EMAIL="wanisz3212@gmail.com";
 {const ch=$("#chat"),fab=$("#cfab");
  window.openChat=(t,a,m)=>{if(t)setT(t);if(a!==undefined)$("#fa").value=a;if(m)$("#fm").value=m;ch.classList.add("open","seen");fab.setAttribute("aria-expanded","true");setTimeout(()=>$("#fn").focus({preventScroll:true}),350)};
  const close=()=>{ch.classList.remove("open");fab.setAttribute("aria-expanded","false")};
@@ -653,8 +653,12 @@ const CONTACT_EMAIL="";
  $("#f").addEventListener("submit",e=>{e.preventDefault();const ok=$("#ok"),n=$("#fn").value.trim(),c=$("#fc").value.trim(),m=$("#fm").value.trim();
   if(!n||!c){ok.textContent="Wpisz imię i kontakt, żebyśmy mogli odpisać.";ok.classList.add("show");return}
   const body=`Imię: ${n}\nKontakt: ${c}\nTemat: ${$("#ft").value}${$("#fa").value?" ("+$("#fa").value+")":""}\n\n${m}`;
-  if(CONTACT_EMAIL){location.href=`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("PĘTLA: "+$("#ft").value+" – "+n)}&body=${encodeURIComponent(body)}`;ok.textContent=`Dzięki, ${n}! Otworzyliśmy Twoją pocztę z gotową wiadomością, kliknij tam Wyślij.`}
-  else ok.textContent=`Dzięki, ${n}! Formularz jeszcze nie jest podpięty do skrzynki, więc wiadomość nie została wysłana.`;
+  const btn=$("#f .csend"),t=$("#ft").value+($("#fa").value?" ("+$("#fa").value+")":"");btn.disabled=true;btn.style.opacity=.6;ok.textContent="Wysyłam…";ok.classList.add("show");
+  fetch("https://formsubmit.co/ajax/"+CONTACT_EMAIL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
+   body:JSON.stringify({"Imię":n,"Kontakt":c,"Temat":t,"Wiadomość":m||"(brak)",_subject:"PĘTLA: "+t+" – "+n,_template:"table",_captcha:"false"})})
+  .then(r=>r.json()).then(d=>{if(d.success===false||d.success==="false")throw 0;ok.textContent=`Dzięki, ${n}! Wiadomość poszła, odezwiemy się najszybciej jak się da.`;$("#fm").value=""})
+  .catch(()=>{ok.innerHTML=`Nie udało się wysłać. Napisz bezpośrednio: <a href="mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("PĘTLA: "+t)}&body=${encodeURIComponent(body)}" style="color:#fff">${CONTACT_EMAIL}</a>`})
+  .finally(()=>{btn.disabled=false;btn.style.opacity=""});
   ok.classList.add("show")})}
 
 // Spotify: odtwarzacz na własnym hostingu, przycisk w podglądzie (podgląd blokuje osadzanie)
