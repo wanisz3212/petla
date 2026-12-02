@@ -673,11 +673,20 @@ grid.addEventListener("pointermove",e=>{const c=e.target.closest(".ci");if(!c)re
 {let n=0,t;const lg=document.querySelector(".logo");lg&&lg.addEventListener("click",()=>{n++;clearTimeout(t);t=setTimeout(()=>n=0,1500);if(n<5)return;n=0;
   const b=document.body;b.classList.remove("rew");void b.offsetWidth;b.classList.add("rew");setTimeout(()=>b.classList.remove("rew"),1200);
   const r=document.getElementById("rwt");r.classList.remove("on");void r.offsetWidth;r.classList.add("on");
-  try{const A=new (window.AudioContext||window.webkitAudioContext)(),d=1.1,buf=A.createBuffer(1,A.sampleRate*d,A.sampleRate),ch=buf.getChannelData(0);for(let k=0;k<ch.length;k++)ch[k]=(Math.random()*2-1)*(1-k/ch.length);
-   const src=A.createBufferSource();src.buffer=buf;src.playbackRate.setValueAtTime(2.2,A.currentTime);src.playbackRate.exponentialRampToValueAtTime(.4,A.currentTime+d);
-   const f=A.createBiquadFilter();f.type="bandpass";f.Q.value=6;f.frequency.setValueAtTime(3500,A.currentTime);f.frequency.exponentialRampToValueAtTime(300,A.currentTime+d);
-   const g=A.createGain();g.gain.setValueAtTime(.0001,A.currentTime);g.gain.exponentialRampToValueAtTime(.35,A.currentTime+.05);g.gain.exponentialRampToValueAtTime(.0001,A.currentTime+d);
-   src.connect(f).connect(g).connect(A.destination);src.start();setTimeout(()=>A.close(),1500)}catch(e){}})}
+  try{const A=new (window.AudioContext||window.webkitAudioContext)(),sr=A.sampleRate;
+   // próbka "aaah" (jak klasyczna płyta do skreczy), syntezowana harmonicznymi z formantami
+   const SL=Math.floor(sr*1.2),S=new Float32Array(SL),f0=150,F=[[730,90],[1090,110],[2440,160]];
+   const amps=[];for(let h=1;h<=36;h++){const f=f0*h;let a=0;for(const [c,w] of F)a+=Math.exp(-(((f-c)/w)**2)/2);amps.push((a+.04)/h**.3)}
+   for(let k=0;k<SL;k++){const t=k/sr,ph=2*Math.PI*f0*(t+.002*Math.sin(2*Math.PI*5.5*t));let v=0;for(let h=0;h<amps.length;h++)v+=amps[h]*Math.sin(ph*(h+1));S[k]=v*Math.min(1,t*40)}
+   let mx=0;for(const v of S)mx=Math.max(mx,Math.abs(v));for(let k=0;k<SL;k++)S[k]/=mx;
+   // ruch ręki na płycie: [skąd, dokąd (s w próbce), czas ruchu (s), fader: 1=otwarty,0.6=cięcie końcówki]
+   const ST=[[0,.30,.15,1],[.30,.04,.12,.55],[.04,.32,.12,1],[.32,.06,.10,.55],[.06,.22,.07,1],[.22,.06,.07,1],[.06,.42,.20,1]];
+   const OL=Math.ceil(ST.reduce((q,x)=>q+x[2],0)*sr)+sr*.05|0,O=A.createBuffer(1,OL,sr),o=O.getChannelData(0);let w=0;
+   for(const [a,b,d,fd] of ST){const n=Math.floor(d*sr);for(let k=0;k<n;k++){const u=k/n,pos=(a+(b-a)*(1-Math.cos(Math.PI*u))/2)*sr,vel=Math.abs((b-a)*Math.PI/2*Math.sin(Math.PI*u)/d);
+     const x=Math.floor(pos),fr=pos-x,smp=(S[x]||0)*(1-fr)+(S[x+1]||0)*fr;let g=Math.pow(Math.min(1,vel/1.6),.6);if(u>fd)g=0;
+     o[w++]=(smp*g+(Math.random()*2-1)*.015*g)*.9}}
+   const src=A.createBufferSource();src.buffer=O;const lp=A.createBiquadFilter();lp.type="lowpass";lp.frequency.value=6000;const g=A.createGain();g.gain.value=.55;
+   src.connect(lp).connect(g).connect(A.destination);src.start();setTimeout(()=>A.close(),2000)}catch(e){}})}
 </script>
 <div id="rwt" aria-hidden="true">⟲ ZAPĘTLONE ∞</div>
 </body>
