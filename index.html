@@ -526,6 +526,8 @@ $("#q").addEventListener("input",e=>{query=e.target.value;render()});
 
 // tilt
 const grid=$("#grid");
+// klik w kartę artysty -> jego Spotify
+grid.addEventListener("click",e=>{if(e.target.closest("a,button"))return;const c=e.target.closest(".card");if(!c)return;const a=ARTISTS[+c.dataset.i];if(!a||!a.spotify)return;const l=document.createElement("a");l.href=a.spotify;l.target="_blank";l.rel="noopener";document.body.appendChild(l);l.click();l.remove()});
 if(!reduce){
   grid.addEventListener("pointermove",e=>{const c=e.target.closest(".card");if(!c||e.pointerType!=="mouse")return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-6px)`});
   grid.addEventListener("pointerout",e=>{const c=e.target.closest(".card");if(c&&!c.contains(e.relatedTarget))c.style.transform=""});
