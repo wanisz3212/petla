@@ -331,6 +331,43 @@ nav ul .pill{position:absolute;top:0;left:0;height:100%;border-radius:999px;back
 nav ul a.on{color:#fff}
 nav ul a{position:relative;z-index:1}
 nav .cta.on{box-shadow:0 0 0 2px rgba(255,154,154,.55),0 0 24px -2px rgba(224,33,58,.9)}
+
+#prog{bottom:96px!important}
+#chat{position:fixed;right:18px;bottom:18px;z-index:110}
+.cfab{position:relative;width:62px;height:62px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--v),var(--p));color:#fff;display:grid;place-items:center;box-shadow:0 12px 34px -8px rgba(224,33,58,.9);transition:transform .3s cubic-bezier(.2,1.4,.4,1)!important}
+.cfab:hover{transform:scale(1.08)}
+.cfab::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(224,33,58,.6);animation:cpulse 2.4s ease-out infinite!important}
+#chat.open .cfab::before{display:none}
+@keyframes cpulse{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.35);opacity:0}}
+.cfab svg{position:absolute;width:26px;height:26px;transition:transform .35s,opacity .25s!important}
+.cfab .ic2{opacity:0;transform:rotate(-90deg) scale(.5)}
+#chat.open .cfab .ic1{opacity:0;transform:rotate(90deg) scale(.5)}
+#chat.open .cfab .ic2{opacity:1;transform:none}
+.cdot{position:absolute;top:4px;right:4px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--v)}
+#chat.open .cdot,#chat.seen .cdot{display:none}
+.cpan{position:absolute;right:0;bottom:78px;width:min(360px,calc(100vw - 36px));border-radius:24px;overflow:hidden;background:rgba(19,11,13,.96);border:1px solid var(--line);box-shadow:0 30px 80px -20px rgba(0,0,0,.9),0 0 0 1px rgba(224,33,58,.15);backdrop-filter:blur(14px);transform-origin:100% 100%;transform:translateY(16px) scale(.85);opacity:0;visibility:hidden;transition:transform .4s cubic-bezier(.2,1.3,.4,1),opacity .25s,visibility .4s!important}
+#chat.open .cpan{transform:none;opacity:1;visibility:visible}
+.chd{display:flex;align-items:center;gap:12px;padding:16px 16px 14px;background:linear-gradient(135deg,rgba(224,33,58,.35),rgba(122,13,31,.25));border-bottom:1px solid var(--line)}
+.cav{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--v),var(--p));font-weight:800;font-size:20px;color:#fff;flex:none}
+.chd b{display:block;font-family:Unbounded,sans-serif;font-size:15px}
+.chd small{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:12px;margin-top:2px}
+.chd small i{width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 8px #3ddc84}
+.cx{margin-left:auto;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:13px}
+.cbody{padding:14px 16px 16px}
+.bub{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:10px 13px;font-size:14px;line-height:1.45;margin-bottom:12px;max-width:90%}
+#f{display:grid;gap:9px;grid-template-columns:minmax(0,1fr)}
+#f .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#f input,#f textarea{min-height:42px;width:100%;box-shadow:none;font:inherit;font-size:14px;color:var(--ink);background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:10px 12px;outline:none;transition:border-color .2s;resize:none}
+#f input:focus,#f textarea:focus{border-color:rgba(224,33,58,.7);box-shadow:0 0 0 3px rgba(224,33,58,.15)}
+#f textarea{min-height:84px}
+#f .row input{min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mut);transition:.2s}
+.chips button.on{background:rgba(224,33,58,.2);border-color:rgba(224,33,58,.7);color:#fff}
+.csend{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--v),var(--p));color:#fff;font:inherit;font-weight:700}
+.csend svg{width:16px;height:16px}
+#chat .ok{display:none;font-size:13px;padding:9px 12px;border-radius:12px}
+#chat .ok.show{display:block}
 </style>
 </head>
 <body>
@@ -427,29 +464,26 @@ nav .cta.on{box-shadow:0 0 0 2px rgba(255,154,154,.55),0 0 24px -2px rgba(224,33
 </section>
 
 <div class="divider" aria-hidden="true"><span class="inf"><svg viewBox="0 0 64 32" aria-hidden="true"><path class="inf-bg" d="M32 16c-6-8-10-11-16-11a11 11 0 0 0 0 22c6 0 10-3 16-11s10-11 16-11a11 11 0 0 1 0 22c-6 0-10-3-16-11z"/><path class="inf-fg" pathLength="100" d="M32 16c-6-8-10-11-16-11a11 11 0 0 0 0 22c6 0 10-3 16-11s10-11 16-11a11 11 0 0 1 0 22c-6 0-10-3-16-11z"/></svg></span></div>
-<section class="band" id="kontakt">
-  <div class="wrap panel rv">
-    <div>
-      <h2><span class="grad">Kontakt</span></h2>
-      <p>Napisz, czego potrzebujesz. Możesz od razu dodać link do demo albo referencji.</p>
-      <p class="addr"><strong>kontakt@twojadomena.pl</strong><br><strong>+48 500 000 000</strong></p>
-    </div>
-    <form id="f" novalidate>
-      <label>Imię<input id="fn" required autocomplete="name"></label>
-      <label>E-mail lub telefon<input id="fc" required></label>
-      <label>Czego potrzebujesz<select id="ft"><option>Mix i mastering</option><option>Sam mastering</option><option>Beat</option><option>Współpraca z artystą</option><option>Inne</option></select></label>
-      <label>Preferowany termin<input id="fd" type="date"></label>
-      <label class="full">Artysta lub beat (opcjonalnie)<select id="fa"></select></label>
-      <label class="full">Wiadomość<textarea id="fm" placeholder="Link do demo, liczba śladów, gatunek, referencje…"></textarea></label>
-      <div class="full"><button class="btn fill" type="submit">Wyślij zapytanie</button></div>
-      <div class="ok" id="ok" role="status"></div>
-    </form>
-  </div>
-</section>
-
 <footer><span>© 2026 PĘTLA (wersja demo)</span><span>Opisy i ceny przykładowe</span></footer>
 
 <dialog id="dlg"><div id="dc"></div></dialog>
+<div id="chat" aria-live="polite">
+  <div class="cpan" id="cpan" role="dialog" aria-label="Napisz do nas">
+    <div class="chd"><span class="cav">∞</span><div><b>Napisz do PĘTLI</b><small><i></i>Zwykle odpisujemy w ciągu 24h</small></div><button type="button" class="cx" id="cx" aria-label="Zamknij">✕</button></div>
+    <div class="cbody">
+      <div class="bub">Siema! 👋 Beat, mix, feat czy coś innego? Napisz, a odezwiemy się.</div>
+      <form id="f" novalidate>
+        <div class="row"><input id="fn" placeholder="Imię" autocomplete="name"><input id="fc" placeholder="E-mail lub telefon"></div>
+        <div class="chips" id="fchips"><button type="button" data-t="Beat">Beat</button><button type="button" data-t="Mix i mastering">Mix / mastering</button><button type="button" data-t="Współpraca z artystą">Feat / współpraca</button><button type="button" data-t="Inne">Inne</button></div>
+        <input type="hidden" id="ft" value="Inne"><input type="hidden" id="fa" value="">
+        <textarea id="fm" rows="3" placeholder="Twoja wiadomość…"></textarea>
+        <button class="csend" type="submit">Wyślij <svg viewBox="0 0 24 24"><path d="M3 12l18-9-6 18-3-7z" fill="currentColor"/></svg></button>
+        <div class="ok" id="ok" role="status"></div>
+      </form>
+    </div>
+  </div>
+  <button class="cfab" id="cfab" type="button" aria-label="Napisz do nas" aria-expanded="false"><svg class="ic1" viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="10.5" r="1.2" fill="currentColor"/><circle cx="12" cy="10.5" r="1.2" fill="currentColor"/><circle cx="15" cy="10.5" r="1.2" fill="currentColor"/></svg><svg class="ic2" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="cdot"></span></button>
+</div>
 <script>
 {
 // ============ DANE ARTYSTÓW – EDYTUJ TUTAJ ============
@@ -594,8 +628,8 @@ document.addEventListener("click",e=>{
   const o=e.target.closest("[data-open]");if(o)return open(+o.dataset.open);
   if(e.target.closest(".x")||e.target===dlg)return dlg.close();
   const p2=e.target.closest("[data-play2]");if(p2){const b=document.querySelector(`[data-play="a${p2.dataset.play2}"]`);if(b)play("a"+p2.dataset.play2,b);return}
-  const by=e.target.closest("[data-buy]");if(by){const b=BEATS[+by.dataset.buy];$("#ft").value="Beat";$("#fa").value=b.t;$("#fm").value=`Pytanie o beat „${b.t}” od DXNIEKA.`;$("#kontakt").scrollIntoView({behavior:reduce?"auto":"smooth"});setTimeout(()=>$("#fn").focus({preventScroll:true}),600);return}
-  const bk=e.target.closest("[data-book]");if(bk){$("#fa").value=ARTISTS[+bk.dataset.book].name;$("#ft").value="Współpraca z artystą";dlg.close();$("#kontakt").scrollIntoView({behavior:reduce?"auto":"smooth"});setTimeout(()=>$("#fn").focus({preventScroll:true}),600)}
+  const by=e.target.closest("[data-buy]");if(by){const b=BEATS[+by.dataset.buy];openChat("Beat",b.t,`Pytanie o beat „${b.t}” od DXNIEKA.`);setTimeout(()=>$("#fn").focus({preventScroll:true}),600);return}
+  const bk=e.target.closest("[data-book]");if(bk){dlg.close();openChat("Współpraca z artystą",ARTISTS[+bk.dataset.book].name);setTimeout(()=>$("#fn").focus({preventScroll:true}),600)}
 });
 
 // packages + form options
@@ -606,10 +640,22 @@ $("#beats").innerHTML=BEATS.map((b,i)=>`<div class="beat rv"><div class="cov"><s
   <div><h3>„${esc(b.t)}”</h3><small>${esc(b.type)} · prod. DXNIEK</small></div>
   <div class="bpm">${b.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
   <div class="buy"><a class="ex" href="${esc(b.url)}" target="_blank" rel="noopener">Kup · ${esc(b.price)}</a><button data-buy="${i}">Zapytaj</button></div></div>`).join("")+`<div class="bsall rv"><a class="btn fill" href="${esc(BEATSTARS)}" target="_blank" rel="noopener">Wszystkie beaty DXNIEKA na BeatStars</a></div>`;
-$("#fa").innerHTML=`<option>Nie dotyczy / jeszcze nie wiem</option><optgroup label="Artyści">`+ARTISTS.map(a=>`<option>${esc(a.name)}</option>`).join("")+`</optgroup><optgroup label="Beaty">`+BEATS.map(b=>`<option>${esc(b.t)}</option>`).join("")+`</optgroup>`;
-$("#f").addEventListener("submit",e=>{e.preventDefault();const ok=$("#ok"),n=$("#fn").value.trim(),c=$("#fc").value.trim();
-  if(!n||!c){ok.textContent="Uzupełnij imię i kontakt, żebyśmy mogli odpowiedzieć.";ok.classList.add("show");return}
-  ok.textContent=`Dzięki, ${n}! To wersja demo, więc nic nie zostało wysłane – na docelowej stronie zapytanie trafi na e-mail DXNIEKA.`;ok.classList.add("show")});
+// pływający czat-formularz
+const CONTACT_EMAIL="";
+{const ch=$("#chat"),fab=$("#cfab");
+ window.openChat=(t,a,m)=>{if(t)setT(t);if(a!==undefined)$("#fa").value=a;if(m)$("#fm").value=m;ch.classList.add("open","seen");fab.setAttribute("aria-expanded","true");setTimeout(()=>$("#fn").focus({preventScroll:true}),350)};
+ const close=()=>{ch.classList.remove("open");fab.setAttribute("aria-expanded","false")};
+ fab.addEventListener("click",()=>ch.classList.contains("open")?close():openChat());$("#cx").addEventListener("click",close);
+ addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+ const setT=t=>{$("#ft").value=t;document.querySelectorAll("#fchips button").forEach(b=>b.classList.toggle("on",b.dataset.t===t))};
+ $("#fchips").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setT(b.dataset.t)});
+ document.addEventListener("click",e=>{const a=e.target.closest('a[href="#kontakt"]');if(!a)return;e.preventDefault();e.stopPropagation();openChat()},true);
+ $("#f").addEventListener("submit",e=>{e.preventDefault();const ok=$("#ok"),n=$("#fn").value.trim(),c=$("#fc").value.trim(),m=$("#fm").value.trim();
+  if(!n||!c){ok.textContent="Wpisz imię i kontakt, żebyśmy mogli odpisać.";ok.classList.add("show");return}
+  const body=`Imię: ${n}\nKontakt: ${c}\nTemat: ${$("#ft").value}${$("#fa").value?" ("+$("#fa").value+")":""}\n\n${m}`;
+  if(CONTACT_EMAIL){location.href=`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("PĘTLA: "+$("#ft").value+" – "+n)}&body=${encodeURIComponent(body)}`;ok.textContent=`Dzięki, ${n}! Otworzyliśmy Twoją pocztę z gotową wiadomością, kliknij tam Wyślij.`}
+  else ok.textContent=`Dzięki, ${n}! Formularz jeszcze nie jest podpięty do skrzynki, więc wiadomość nie została wysłana.`;
+  ok.classList.add("show")})}
 
 // Spotify: odtwarzacz na własnym hostingu, przycisk w podglądzie (podgląd blokuje osadzanie)
 {const m=SPOTIFY.match(/open\.spotify\.com\/(artist|album|track|playlist)\/([A-Za-z0-9]+)/);
