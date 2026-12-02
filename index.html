@@ -595,7 +595,7 @@ $("#f").addEventListener("submit",e=>{e.preventDefault();const ok=$("#ok"),n=$("
 // najnowszy klip: kinowy ekran, własny play, poświata z kolorów klipu
 {const sc=$("#screen"),ov=$("#ov"),amb=$("#amb"),ac=amb.getContext("2d"),YT="iJ7GuYJM8n0";amb.width=48;amb.height=27;
  const pimg=new Image();pimg.crossOrigin="anonymous";pimg.onload=()=>ac.drawImage(pimg,0,0,48,27);pimg.src="https://i.ytimg.com/vi/"+YT+"/hqdefault.jpg";
- ov.addEventListener("click",()=>{try{stop()}catch(e){}const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+YT+"?autoplay=1&rel=0&playsinline=1";f.title="pvtikozak – WDECH";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.id="mv";ov.before(f);sc.classList.add("playing")});
+ ov.addEventListener("click",()=>{try{stop()}catch(e){}if(FRAMED){$("#dur").textContent="Film zagra na petla.netlify.app";return}const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+YT+"?autoplay=1&rel=0&playsinline=1";f.title="pvtikozak – WDECH";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.id="mv";ov.before(f);sc.classList.add("playing")});
  if(!reduce){const tilt=()=>{const r=sc.getBoundingClientRect(),vh=innerHeight;let k=1-Math.min(Math.max((r.top-vh*.15)/(vh*.7),0),1);sc.style.setProperty("--rx",(14*(1-k)).toFixed(2)+"deg");sc.style.setProperty("--sc",(.9+.1*k).toFixed(3))};addEventListener("scroll",tilt,{passive:true});addEventListener("resize",tilt);tilt()}
  else{sc.style.setProperty("--rx","0deg");sc.style.setProperty("--sc","1")}}
 
