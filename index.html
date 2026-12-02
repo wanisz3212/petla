@@ -641,7 +641,7 @@ document.addEventListener("click",e=>{
 const zl=n=>n.toLocaleString("pl-PL")+" zł";
 $("#pk").innerHTML=PACKAGES.map(p=>`<article class="rv"><div class="ic"><svg viewBox="0 0 48 48">${p.i}</svg></div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="pl">${p.pl.map(r=>`<div><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join("")}</div><ul>${p.li.map(l=>`<li>${esc(l)}</li>`).join("")}</ul></article>`).join("");
 const extIco='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>';
-$("#beats").innerHTML=BEATS.map((b,i)=>`<div class="beat rv"><div class="cov"><span class="num">${String(i+1).padStart(2,"0")}</span><span class="vin"></span>${b.drive?`<button class="play" type="button" data-drive="${i}" aria-label="Posłuchaj beatu ${esc(b.t)}">${playIco}</button>`:`<a class="play" href="${esc(b.url)}" target="_blank" rel="noopener" aria-label="Posłuchaj beatu ${esc(b.t)} na BeatStars">${extIco}</a>`}</div>
+$("#beats").innerHTML=BEATS.map((b,i)=>`<div class="beat rv"><div class="cov"><span class="num">${String(i+1).padStart(2,"0")}</span><span class="vin"></span>${b.drive?`<button class="play" type="button" data-drive="${esc(b.drive)}" data-bt="${esc(b.t)}" aria-label="Posłuchaj beatu ${esc(b.t)}">${playIco}</button>`:`<a class="play" href="${esc(b.url)}" target="_blank" rel="noopener" aria-label="Posłuchaj beatu ${esc(b.t)} na BeatStars">${extIco}</a>`}</div>
   <div><h3>„${esc(b.t)}”</h3><small>${esc(b.type)} · prod. DXNIEK</small></div>
   <div class="bpm">${b.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
   <div class="buy"><a class="ex" href="${esc(b.url)}" target="_blank" rel="noopener">Kup · ${esc(b.price)}</a><button data-buy="${i}">Zapytaj</button></div></div>`).join("")+`<div class="bsall rv"><a class="btn fill" href="${esc(BEATSTARS)}" target="_blank" rel="noopener">Wszystkie beaty DXNIEKA na BeatStars</a></div>`;
@@ -780,10 +780,10 @@ grid.addEventListener("pointermove",e=>{const c=e.target.closest(".ci");if(!c)re
 // odsłuch beatów z Dysku Google (odtwarzacz w okładce)
 {const stopAll=()=>document.querySelectorAll(".beat.live").forEach(b=>{b.classList.remove("live");b.querySelector(".cov iframe")?.remove();b.querySelector(".dclose")?.remove()});
  document.addEventListener("click",e=>{const x=e.target.closest(".dclose");if(x){e.stopPropagation();stopAll();return}
-  const p=e.target.closest("[data-drive]");if(!p)return;e.stopPropagation();const card=p.closest(".beat"),wasLive=card.classList.contains("live");try{stop()}catch(_){}stopAll();if(wasLive)return;
+  const p=e.target.closest("[data-drive]");if(!p)return;e.stopPropagation();const card=p.closest(".beat"),wasLive=card.classList.contains("live");stopAll();if(wasLive)return;
   let FR=true;try{FR=window.self!==window.top}catch(_){}
   if(FR){p.setAttribute("aria-label","Odsłuch działa na stronie");card.querySelector("small").textContent="Odsłuch z Dysku działa na wanisz3212.github.io/petla";return}
-  const b=BEATS[+p.dataset.drive],f=document.createElement("iframe");f.src="https://drive.google.com/file/d/"+b.drive+"/preview";f.allow="autoplay";f.title="Odsłuch: "+b.t;
+  const f=document.createElement("iframe");f.src="https://drive.google.com/file/d/"+p.dataset.drive+"/preview";f.allow="autoplay";f.title="Odsłuch: "+p.dataset.bt;
   const c=document.createElement("button");c.className="dclose";c.type="button";c.setAttribute("aria-label","Zamknij odtwarzacz");c.textContent="✕";
   card.querySelector(".cov").append(f,c);card.classList.add("live")},true)}
 </script>
