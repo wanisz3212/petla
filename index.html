@@ -325,6 +325,12 @@ body.rew .hero,body.rew section,body.rew footer{animation:rewind 1.1s cubic-bezi
 #rwt{position:fixed;left:50%;top:50%;z-index:130;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(28px,6vw,72px);color:#fff;text-shadow:0 0 30px var(--v),0 0 60px var(--v);white-space:nowrap}
 #rwt.on{animation:rwt 1.8s ease-out forwards!important}
 @keyframes rwt{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}70%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.3)}}
+
+nav ul{position:relative}
+nav ul .pill{position:absolute;top:0;left:0;height:100%;border-radius:999px;background:rgba(224,33,58,.16);box-shadow:inset 0 0 0 1px rgba(224,33,58,.45),0 0 18px -4px rgba(224,33,58,.6);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,1,.3,1),width .45s cubic-bezier(.2,1,.3,1),opacity .3s!important}
+nav ul a.on{color:#fff}
+nav ul a{position:relative;z-index:1}
+nav .cta.on{box-shadow:0 0 0 2px rgba(255,154,154,.55),0 0 24px -2px rgba(224,33,58,.9)}
 </style>
 </head>
 <body>
@@ -705,6 +711,15 @@ grid.addEventListener("pointermove",e=>{const c=e.target.closest(".ci");if(!c)re
   const el=id==="#"||id==="#top"?null:document.querySelector(id);if(id!=="#"&&id!=="#top"&&!el)return;e.preventDefault();
   go(el?el.getBoundingClientRect().top+scrollY-90:0,.07);history.replaceState(null,"",id==="#"?location.pathname:id)});
  addEventListener("keydown",()=>{if(on){on=false;H.style.scrollBehavior=""}});addEventListener("pointerdown",()=>{if(on){on=false;H.style.scrollBehavior=""}})}
+
+// podświetlenie sekcji, na której jesteś
+{const ul=document.querySelector("nav ul"),links=[...document.querySelectorAll('nav ul a[href^="#"], nav .cta')],pill=document.createElement("span");pill.className="pill";ul.prepend(pill);
+ const secs=links.map(a=>[a,document.querySelector(a.getAttribute("href"))]).filter(x=>x[1]);let curA=null,tk=0;
+ const upd=()=>{tk=0;const y=innerHeight*.4;let act=null;for(const [a,el] of secs){if(el.getBoundingClientRect().top<=y)act=a}
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)act=secs[secs.length-1][0];
+  if(act===curA)return;curA=act;links.forEach(a=>a.classList.toggle("on",a===act));
+  if(act&&ul.contains(act)){pill.style.width=act.offsetWidth+"px";pill.style.transform=`translateX(${act.offsetLeft}px)`;pill.style.opacity=1}else pill.style.opacity=0};
+ addEventListener("scroll",()=>{if(!tk)tk=requestAnimationFrame(upd)},{passive:true});addEventListener("resize",()=>{curA=null;upd()});upd()}
 </script>
 <div id="rwt" aria-hidden="true">⟲ ZAPĘTLONE ∞</div>
 </body>
