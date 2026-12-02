@@ -655,9 +655,9 @@ const CONTACT_EMAIL="wanisz3212@gmail.com";
   const body=`Imię: ${n}\nKontakt: ${c}\nTemat: ${$("#ft").value}${$("#fa").value?" ("+$("#fa").value+")":""}\n\n${m}`;
   const btn=$("#f .csend"),t=$("#ft").value+($("#fa").value?" ("+$("#fa").value+")":"");btn.disabled=true;btn.style.opacity=.6;ok.textContent="Wysyłam…";ok.classList.add("show");
   const tmo=new AbortController();setTimeout(()=>tmo.abort(),12000);
-  fetch("https://formsubmit.co/ajax/"+CONTACT_EMAIL,{method:"POST",signal:tmo.signal,headers:{"Content-Type":"application/json",Accept:"application/json"},
-   body:JSON.stringify({"Imię":n,"Kontakt":c,"Temat":t,"Wiadomość":m||"(brak)",_subject:"PĘTLA: "+t+" – "+n,_template:"table",_captcha:"false"})})
-  .then(r=>r.json()).then(d=>{if(d.success===false||d.success==="false"){if(/activat/i.test(d.message||"")){ok.textContent="Formularz czeka na aktywację: właściciel strony musi kliknąć link aktywacyjny w mailu od FormSubmit.";return}throw 0}ok.textContent=`Dzięki, ${n}! Wiadomość poszła, odezwiemy się najszybciej jak się da.`;$("#fm").value=""})
+  fetch("https://api.web3forms.com/submit",{method:"POST",signal:tmo.signal,headers:{"Content-Type":"application/json",Accept:"application/json"},
+   body:JSON.stringify({access_key:"23fae765-0ef0-4e02-af12-435bd5d75f15",subject:"PĘTLA: "+t+" – "+n,from_name:"Strona PĘTLA",name:n,"Kontakt":c,"Temat":t,message:m||"(brak)",botcheck:""})})
+  .then(r=>r.json()).then(d=>{if(d.success===false||d.success==="false"){throw 0}ok.textContent=`Dzięki, ${n}! Wiadomość poszła, odezwiemy się najszybciej jak się da.`;$("#fm").value=""})
   .catch(()=>{ok.innerHTML=`Nie udało się wysłać. Napisz bezpośrednio: <a href="mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("PĘTLA: "+t)}&body=${encodeURIComponent(body)}" style="color:#fff">${CONTACT_EMAIL}</a>`})
   .finally(()=>{btn.disabled=false;btn.style.opacity=""});
   ok.classList.add("show")})}
