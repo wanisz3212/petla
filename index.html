@@ -371,8 +371,8 @@ nav .cta.on{box-shadow:0 0 0 2px rgba(255,154,154,.55),0 0 24px -2px rgba(224,33
 
 .beat .cov iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:4;background:#0b0708}
 .beat .cov .dclose{position:absolute;top:8px;right:8px;z-index:5;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:rgba(11,7,8,.8);color:#fff;font-size:12px}
-.beat.live{border-color:rgba(224,33,58,.7)}
-.beat.live .vin{animation:spinr 2.4s linear infinite!important}
+.beat.bon{border-color:rgba(224,33,58,.7)}
+.beat.bon .vin{animation:spinr 2.4s linear infinite!important}
 </style>
 </head>
 <body>
@@ -778,14 +778,14 @@ grid.addEventListener("pointermove",e=>{const c=e.target.closest(".ci");if(!c)re
  addEventListener("scroll",()=>{if(!tk)tk=requestAnimationFrame(upd)},{passive:true});addEventListener("resize",()=>{curA=null;upd()});upd()}
 
 // odsłuch beatów z Dysku Google (odtwarzacz w okładce)
-{const stopAll=()=>document.querySelectorAll(".beat.live").forEach(b=>{b.classList.remove("live");b.querySelector(".cov iframe")?.remove();b.querySelector(".dclose")?.remove()});
+{const stopAll=()=>document.querySelectorAll(".beat.bon").forEach(b=>{b.classList.remove("bon");b.querySelector(".cov iframe")?.remove();b.querySelector(".dclose")?.remove()});
  document.addEventListener("click",e=>{const x=e.target.closest(".dclose");if(x){e.stopPropagation();stopAll();return}
-  const p=e.target.closest("[data-drive]");if(!p)return;e.stopPropagation();const card=p.closest(".beat"),wasLive=card.classList.contains("live");stopAll();if(wasLive)return;
+  const p=e.target.closest("[data-drive]");if(!p)return;e.stopPropagation();const card=p.closest(".beat"),wasLive=card.classList.contains("bon");stopAll();if(wasLive)return;
   let FR=true;try{FR=window.self!==window.top}catch(_){}
   if(FR){p.setAttribute("aria-label","Odsłuch działa na stronie");card.querySelector("small").textContent="Odsłuch z Dysku działa na wanisz3212.github.io/petla";return}
   const f=document.createElement("iframe");f.src="https://drive.google.com/file/d/"+p.dataset.drive+"/preview";f.allow="autoplay";f.title="Odsłuch: "+p.dataset.bt;
   const c=document.createElement("button");c.className="dclose";c.type="button";c.setAttribute("aria-label","Zamknij odtwarzacz");c.textContent="✕";
-  card.querySelector(".cov").append(f,c);card.classList.add("live")},true)}
+  card.querySelector(".cov").append(f,c);card.classList.add("bon")},true)}
 </script>
 <div id="rwt" aria-hidden="true">⟲ ZAPĘTLONE ∞</div>
 </body>
