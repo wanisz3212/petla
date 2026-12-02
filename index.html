@@ -523,7 +523,7 @@ nav .cta.on{box-shadow:0 0 0 2px rgba(255,154,154,.55),0 0 24px -2px rgba(224,33
 .qbox .qtxt{margin:3px 0 0;font:600 15.5px/1.35 Unbounded,sans-serif;color:#fff;max-width:none;opacity:1;animation:none}
 .qbox .qtxt.sh{animation:qsh .45s!important}
 .qbox .qby{display:block;margin-top:4px;color:var(--mut);font-size:12.5px}
-.qbox .qby:empty{display:none}
+.qbox .qby:empty{display:none}.qbox .qby b{color:var(--l);font-weight:700}
 .qbox .qcopy{flex:none;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--mut);cursor:pointer;font-size:16px}
 .qbox .qcopy:hover{color:#fff;border-color:var(--l)}
 @media(max-width:959px){.qbox{margin-left:auto;margin-right:auto}}
@@ -1097,7 +1097,7 @@ grid.addEventListener("pointermove",e=>{const c=e.target.closest(".ci");if(!c)re
 /* format: ["wers","kto nawinął","numer"] */
 const t=document.getElementById("qtxt"),by=document.getElementById("qby"),g=document.getElementById("qgo"),c=document.getElementById("qcopy");if(t&&g){let last=-1;
 const pick=()=>{let i;do{i=Math.floor(Math.random()*Q.length)}while(i===last&&Q.length>1);return last=i};
-g.addEventListener("click",()=>{if(g.classList.contains("spin"))return;g.classList.add("spin");let k=0;const iv=setInterval(()=>{t.textContent=Q[Math.floor(Math.random()*Q.length)][0];if(++k>9){clearInterval(iv);const q=Q[pick()];t.textContent="„"+q[0]+"”";by.textContent="nawinął: "+q[1]+(q[2]?" · „"+q[2]+"”":"");t.classList.remove("sh");void t.offsetWidth;t.classList.add("sh");g.classList.remove("spin")}},55)});
+g.addEventListener("click",()=>{if(g.classList.contains("spin"))return;g.classList.add("spin");let k=0;const iv=setInterval(()=>{t.textContent=Q[Math.floor(Math.random()*Q.length)][0];if(++k>9){clearInterval(iv);const q=Q[pick()];t.textContent="„"+q[0]+"”";by.innerHTML="nawinął: <b>"+q[1]+"</b>"+(q[2]?" · numer: <b>„"+q[2]+"”</b>":"");t.classList.remove("sh");void t.offsetWidth;t.classList.add("sh");g.classList.remove("spin")}},55)});
 c.addEventListener("click",()=>{const v=t.textContent+(by.textContent?" ("+by.textContent+")":"");(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>{c.textContent="✓";setTimeout(()=>c.textContent="⧉",1500)}).catch(()=>{})})}}
 </script>
 </body>
