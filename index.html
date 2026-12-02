@@ -687,6 +687,19 @@ grid.addEventListener("pointermove",e=>{const c=e.target.closest(".ci");if(!c)re
      o[w++]=(smp*g+(Math.random()*2-1)*.015*g)*.9}}
    const src=A.createBufferSource();src.buffer=O;const lp=A.createBiquadFilter();lp.type="lowpass";lp.frequency.value=6000;const g=A.createGain();g.gain.value=.55;
    src.connect(lp).connect(g).connect(A.destination);src.start();setTimeout(()=>A.close(),2000)}catch(e){}})}
+
+// płynne przewijanie (bezwładność kółka myszy + płynne skoki z menu)
+{const H=document.documentElement;let cur=scrollY,tgt=scrollY,on=false,k=.09,last=0,wd=0;
+ const max=()=>H.scrollHeight-innerHeight;
+ const step=()=>{const now=performance.now(),dt=Math.min(64,now-last||16.7);last=now;cur+=(tgt-cur)*(1-Math.pow(1-k,dt/16.7));if(Math.abs(tgt-cur)<.5){cur=tgt;on=false}scrollTo(0,cur);if(on)sched();else{H.style.scrollBehavior="";clearTimeout(wd)}};
+ const sched=()=>{requestAnimationFrame(()=>{if(on&&performance.now()-last>8)step()});clearTimeout(wd);wd=setTimeout(()=>{if(on&&performance.now()-last>40)step()},50)};
+ const go=(y,kk)=>{if(!on){cur=scrollY}tgt=Math.max(0,Math.min(max(),y));k=kk;if(!on){on=true;last=performance.now();H.style.scrollBehavior="auto";sched()}};
+ if(matchMedia("(any-pointer:fine)").matches)addEventListener("wheel",e=>{if(e.ctrlKey||e.defaultPrevented||document.querySelector("dialog[open]")||(e.target.closest&&e.target.closest("textarea,select,iframe")))return;
+  e.preventDefault();const d=e.deltaMode===1?e.deltaY*40:e.deltaMode===2?e.deltaY*innerHeight:e.deltaY;go((on?tgt:scrollY)+d,.09)},{passive:false});
+ document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;const id=a.getAttribute("href");if(id.length<2&&id!=="#")return;
+  const el=id==="#"||id==="#top"?null:document.querySelector(id);if(id!=="#"&&id!=="#top"&&!el)return;e.preventDefault();
+  go(el?el.getBoundingClientRect().top+scrollY-90:0,.07);history.replaceState(null,"",id==="#"?location.pathname:id)});
+ addEventListener("keydown",()=>{if(on){on=false;H.style.scrollBehavior=""}});addEventListener("pointerdown",()=>{if(on){on=false;H.style.scrollBehavior=""}})}
 </script>
 <div id="rwt" aria-hidden="true">⟲ ZAPĘTLONE ∞</div>
 </body>
