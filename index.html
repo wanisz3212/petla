@@ -510,6 +510,18 @@ nav .cta.on{box-shadow:0 0 0 2px rgba(255,154,154,.55),0 0 24px -2px rgba(224,33
 .dhint.gone{opacity:0}
 @keyframes hintb{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-5px)}}
 @media(max-width:959px){.deck{width:min(360px,84vw);margin-top:40px}}
+
+#wers .qcard{position:relative;max-width:780px;margin:0 auto;padding:44px clamp(22px,5vw,56px) 30px;border-radius:28px;background:radial-gradient(120% 140% at 0% 0%,rgba(224,33,58,.18),transparent 55%),var(--glass);border:1px solid var(--line);overflow:hidden;text-align:center}
+#wers .qmark{position:absolute;top:-6px;left:20px;font:800 110px/1 Unbounded,sans-serif;color:var(--v);opacity:.22;pointer-events:none}
+#wers .qtxt{font:600 clamp(20px,3vw,30px)/1.35 Unbounded,sans-serif;color:#fff;min-height:3.2em;display:flex;align-items:center;justify-content:center;margin:0}
+#wers .qtxt.sh{animation:qsh .45s}
+@keyframes qsh{0%{filter:blur(8px);opacity:0;transform:translateY(8px)}100%{filter:none;opacity:1;transform:none}}
+#wers .qfoot{display:flex;justify-content:center;gap:12px;margin:14px 0 22px;color:var(--l);font-weight:700;font-size:14px}
+#wers .qn{color:var(--mut);font-weight:500}
+#wers .qbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#wers .qcopy{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:12px 20px;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
+#wers .qcopy:hover{border-color:var(--l)}
+#wers #qgo.spin{pointer-events:none;opacity:.8}
 </style>
 </head>
 <body>
@@ -604,6 +616,17 @@ nav .cta.on{box-shadow:0 0 0 2px rgba(255,154,154,.55),0 0 24px -2px rgba(224,33
   <div class="wrap">
     <div class="head rv"><div><h2>Obserwuj <span class="grad">nas</span></h2><p>Kulisy, zajawki i premiery wrzucamy najpierw na Insta.</p></div></div>
     <div class="sgrid" id="sgrid"></div>
+  </div>
+</section>
+<section class="band" id="wers">
+  <div class="wrap">
+    <div class="head rv in"><div><h2>Losuj <span class="grad">wers</span></h2><p>Kliknij i wylosuj punchline prosto z pętli.</p></div></div>
+    <div class="qcard" id="qcard">
+      <div class="qmark">„</div>
+      <p class="qtxt" id="qtxt">Kliknij przycisk i wylosuj swój wers.</p>
+      <div class="qfoot"><span class="qby" id="qby">PĘTLA</span><span class="qn" id="qn"></span></div>
+      <div class="qbtns"><button type="button" class="btn fill" id="qgo">🎲 Losuj wers</button><button type="button" class="qcopy" id="qcopy">Kopiuj</button></div>
+    </div>
   </div>
 </section>
 <section class="band" id="uslugi">
@@ -1068,5 +1091,12 @@ grid.addEventListener("pointermove",e=>{const c=e.target.closest(".ci");if(!c)re
  if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll("[data-count]").forEach(el=>{el.textContent="0";const to=+el.dataset.count,t0=performance.now()+1400;const st=now=>{const k=Math.min(1,Math.max(0,(now-t0)/1200));el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)})}
 </script>
 <div id="rwt" aria-hidden="true">⟲ ZAPĘTLONE ∞</div>
+<script>
+{const Q=["Kręcę się w kółko, ale za każdym razem wyżej.","Nie gonię trendów, trendy biorą numer ode mnie.","Z bloku na scenę jedną pętlą.","Mam mało czasu, więc każdy wers waży jak cegła.","Cisza w głowie dopiero, gdy leci bit.","Ja nie mam planu B, mam drugi werset.","Nikt nie dał mi klucza, więc sam zrobiłem drzwi.","Zamiast gadać, nagrywam. Zamiast czekać, wydaję.","Na starcie zero, na końcu cała ekipa.","Wdech, wydech, osiem taktów i jestem wolny.","Mówią, że to tylko muzyka. Dla mnie to tlen.","Bit się zapętla, a ja się nie zatrzymuję.","Każda porażka to sampel na następny hit.","Nie liczę lajków, liczę ludzi, co zostali.","Paranoje w głowie, spokój na majku.","Miasto śpi, a studio świeci jak latarnia.","Jeden mikrofon, trzech ziomków, zero wymówek.","Nie znam drogi na skróty, znam tylko pętlę.","Gdy brakuje słów, mówi za mnie 808.","Wczoraj marzenie, dziś plik w folderze, jutro premiera.","Lepiej szczerze i ciszej, niż głośno i obok.","To nie szczęście, to setki nocy przy kompie.","Zapisuję dni w zeszycie, żeby nie zgubić siebie.","Nawet jak spadam, to w rytm."];
+const t=document.getElementById("qtxt"),n=document.getElementById("qn"),g=document.getElementById("qgo"),c=document.getElementById("qcopy");if(t&&g){let last=-1;
+const pick=()=>{let i;do{i=Math.floor(Math.random()*Q.length)}while(i===last&&Q.length>1);return last=i};
+g.addEventListener("click",()=>{g.classList.add("spin");let k=0;const iv=setInterval(()=>{t.textContent=Q[Math.floor(Math.random()*Q.length)];if(++k>9){clearInterval(iv);const i=pick();t.textContent="„"+Q[i]+"”";n.textContent="#"+String(i+1).padStart(2,"0")+" / "+Q.length;t.classList.remove("sh");void t.offsetWidth;t.classList.add("sh");g.classList.remove("spin");g.textContent="🎲 Losuj jeszcze raz"}},55)});
+c.addEventListener("click",()=>{const v=t.textContent+" PĘTLA";(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>{c.textContent="Skopiowane ✓";setTimeout(()=>c.textContent="Kopiuj",1500)}).catch(()=>{})})}}
+</script>
 </body>
 </html>
