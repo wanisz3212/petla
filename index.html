@@ -172,8 +172,10 @@ nav .cta{background:linear-gradient(135deg,var(--v),var(--p));color:#fff;text-de
 #prog span{width:44px;height:44px;border-radius:50%;background:#130b0d;display:grid;place-items:center;color:var(--ink)}
 #prog svg{width:18px;height:18px;transition:transform .4s}
 #prog:hover svg{transform:rotate(-360deg)}
-html.cc,html.cc *{cursor:none!important}
-html.cc input,html.cc textarea,html.cc select{cursor:text!important}
+html.cc,html.cc body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='10' cy='10' r='5' fill='%23e0213a' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E") 10 10,auto}
+html.cc a,html.cc button,html.cc [data-buy],html.cc .ov,html.cc .card,html.cc label{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='10' cy='10' r='4' fill='%23fff'/%3E%3C/svg%3E") 10 10,pointer}
+html.cc input,html.cc textarea,html.cc select{cursor:text}
+#cur .dot{display:none!important}
 #cur{position:fixed;left:0;top:0;pointer-events:none;z-index:120;opacity:0;transition:opacity .3s}
 #cur.vis{opacity:1}
 #cur .dot{position:fixed;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--v);box-shadow:0 0 10px var(--v);transition:width .2s,height .2s,margin .2s,background .2s}
@@ -622,11 +624,12 @@ $("#f").addEventListener("submit",e=>{e.preventDefault();const ok=$("#ok"),n=$("
 // kursor-pętla
 {const c=$("#cur"),ring=c.querySelector(".ring"),dot=c.querySelector(".dot");
  if(matchMedia("(hover:hover) and (min-width:821px)").matches&&!reduce){document.documentElement.classList.add("cc");let x=-100,y=-100,rx=x,ry=y;
-  addEventListener("pointermove",e=>{x=e.clientX;y=e.clientY;c.classList.add("vis");const t=e.target;c.classList.toggle("txt",!!t.closest("input,textarea,select"));c.classList.toggle("hov",!!t.closest("a,button,.card,[data-buy],.ov"));dot.style.transform=`translate(${x}px,${y}px)`});
+  addEventListener("pointermove",e=>{x=e.clientX;y=e.clientY;c.classList.add("vis");const t=e.target;c.classList.toggle("txt",!!t.closest("input,textarea,select"));c.classList.toggle("hov",!!t.closest("a,button,.card,[data-buy],.ov"));});
+  document.documentElement.addEventListener("mouseleave",()=>c.classList.remove("vis"));addEventListener("blur",()=>c.classList.remove("vis"));
   addEventListener("pointerdown",e=>{c.classList.add("down");const r=document.createElement("span");r.className="ripple";r.style.left=e.clientX+"px";r.style.top=e.clientY+"px";document.body.appendChild(r);setTimeout(()=>r.remove(),650)});
   addEventListener("pointerup",()=>c.classList.remove("down"));
   document.addEventListener("mouseleave",()=>c.classList.remove("vis"));
-  const loop=()=>{rx+=(x-rx)*.18;ry+=(y-ry)*.18;ring.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(loop)};loop()}}
+  const loop=()=>{rx+=(x-rx)*.35;ry+=(y-ry)*.35;ring.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(loop)};loop()}}
 // sekret: wpisz "petla" na klawiaturze – rysuje się wisielec
 {let buf="";addEventListener("keydown",e=>{if(e.target.closest("input,textarea,select"))return;buf=(buf+e.key.toLowerCase()).slice(-5);if(buf==="petla"||buf==="pętla"){const h=$("#hang");h.classList.remove("on");void h.offsetWidth;h.classList.add("on");clearTimeout(h._t);h._t=setTimeout(()=>h.classList.remove("on"),7000)}});$("#hang").addEventListener("click",e=>e.currentTarget.classList.remove("on"))}
 
