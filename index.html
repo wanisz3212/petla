@@ -618,7 +618,7 @@ nav .cta.on{box-shadow:0 0 0 2px rgba(255,154,154,.55),0 0 24px -2px rgba(224,33
   <div class="wrap"><div class="prem rv">
     <div class="pl"><span class="kick"><b></b>Następna premiera</span><h3 id="ptitle">pvtikozak – PARANOJE (klip)</h3><small id="pdate"></small></div>
     <div class="cdn" id="cdn"><div><b id="cd_d">00</b><span>dni</span></div><div><b id="cd_h">00</b><span>godz</span></div><div><b id="cd_m">00</b><span>min</span></div><div><b id="cd_s">00</b><span>sek</span></div></div>
-    <div class="pbtns"><button class="btn fill" id="premrem" type="button">🔔 Przypomnij mi</button><a class="btn" id="premyt" href="https://www.youtube.com/@pvtikozak" target="_blank" rel="noopener">▶ Kanał YouTube</a></div>
+    <div class="pbtns"><button class="btn fill" id="premrem" type="button">🔔 Przypomnij mi</button><a class="btn" id="premyt" href="https://youtu.be/hBkxmbLZ0vc" target="_blank" rel="noopener">▶ Kanał YouTube</a></div>
   </div></div>
 </section>
 <section class="band" id="artysci">
@@ -1064,7 +1064,7 @@ grid.addEventListener("pointermove",e=>{const c=e.target.closest(".ci");if(!c)re
  const T=new Date(PREMIERE.date);$("#ptitle").textContent=PREMIERE.title;
  $("#pdate").textContent=T.toLocaleString("pl-PL",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Warsaw"});
  const set=(id,v)=>{const el=$(id),s=String(v).padStart(2,"0");if(el.textContent!==s){el.textContent=s;el.classList.remove("tick");void el.offsetWidth;el.classList.add("tick")}};
- const up=()=>{let d=Math.max(0,T-Date.now());if(!d){$("#cdn").innerHTML='<div style="min-width:auto;padding:12px 18px"><b>JUŻ JEST!</b></div>';$("#premrem").style.display="none";$("#premyt").classList.add("fill");$("#premyt").textContent="▶ Oglądaj na YouTube";document.querySelector("#premiera .kick").lastChild.textContent="Premiera właśnie była";clearInterval(iv);return}
+ const up=()=>{let d=Math.max(0,T-Date.now());if(!d){$("#cdn").innerHTML='<div style="min-width:auto;padding:12px 18px"><b>JUŻ JEST!</b></div>';$("#premrem").style.display="none";$("#premyt").classList.add("fill");$("#premyt").textContent="▶ Oglądaj na YouTube";$("#premyt").href=PREMIERE.yt;document.querySelector("#premiera .kick").lastChild.textContent="Premiera właśnie była";clearInterval(iv);return}
   const s=Math.floor(d/1000);set("#cd_d",Math.floor(s/86400));set("#cd_h",Math.floor(s%86400/3600));set("#cd_m",Math.floor(s%3600/60));set("#cd_s",s%60)};const iv=setInterval(up,1000);up();
  $("#premrem").onclick=()=>{const f=x=>x.toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");const e=new Date(T.getTime()+3600000);
   const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//PETLA//PL","BEGIN:VEVENT","UID:"+T.getTime()+"@petla","DTSTAMP:"+f(new Date()),"DTSTART:"+f(T),"DTEND:"+f(e),"SUMMARY:Premiera: "+PREMIERE.title,"DESCRIPTION:"+PREMIERE.yt,"URL:"+PREMIERE.yt,"BEGIN:VALARM","TRIGGER:-PT30M","ACTION:DISPLAY","DESCRIPTION:Premiera za 30 minut","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
