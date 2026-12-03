@@ -569,7 +569,7 @@ nav .cta.on{box-shadow:0 0 0 2px rgba(255,154,154,.55),0 0 24px -2px rgba(224,33
   <canvas id="wave" aria-hidden="true"></canvas>
   <div class="halo" aria-hidden="true"><svg viewBox="0 0 600 600"><defs><path id="hc1" d="M300 300m-250 0a250 250 0 1 1 500 0a250 250 0 1 1-500 0"/><path id="hc2" d="M300 300m-200 0a200 200 0 1 1 400 0a200 200 0 1 1-400 0"/></defs><g class="r1" id="hr1"><text><textPath href="#hc1">PĘTLA • PĘTLA • PĘTLA • PĘTLA • PĘTLA • PĘTLA • </textPath></text></g><g class="r2" id="hr2"><text><textPath href="#hc2">LOOP • REPEAT • REWIND • LOOP • REPEAT • REWIND • </textPath></text></g></svg></div>
   <div class="in"><div class="htxt">
-    <a class="live" href="#nowosc" style="text-decoration:none"><b></b>Nowość: pvtikozak – WDECH (prod. DXNIEK)</a>
+    <a class="live" href="#nowosc" style="text-decoration:none"><b></b>Nowy klip: pvtikozak – PARANOJE (prod. DXNIEK)</a>
     <h1 id="h1">Wpadnij w <span class="grad">pętlę</span></h1>
     <span class="tag2">DXNIEK · pvtikozak · Młody Tomek</span>
     <p>PĘTLA to DXNIEK, pvtikozak i Młody Tomek: beaty na sprzedaż i na zamówienie, produkcja oraz mix i mastering. Wszystko w jednym miejscu.</p>
@@ -591,16 +591,16 @@ nav .cta.on{box-shadow:0 0 0 2px rgba(255,154,154,.55),0 0 24px -2px rgba(224,33
 <section class="band" id="nowosc">
   <div class="wrap">
     <div class="lhead rv">
-      <div><span class="kick"><b></b>Najnowszy numer</span><h2 class="grad">WDECH</h2><div class="who">pvtikozak</div></div>
-      <dl class="cred"><div><dt>Beat</dt><dd>DXNIEK</dd></div><div><dt>Klip</dt><dd>BOLIWSRODKU</dd></div></dl>
+      <div><span class="kick"><b></b>Najnowszy numer</span><h2 class="grad">PARANOJE</h2><div class="who">pvtikozak</div></div>
+      <dl class="cred"><div><dt>Beat</dt><dd>DXNIEK</dd></div><div><dt>Premiera</dt><dd>3.12.2026</dd></div></dl>
     </div>
     <div class="screen" id="screen">
       <canvas id="amb" aria-hidden="true"></canvas>
       <div class="vframe">
-        <button class="ov" id="ov" aria-label="Odtwórz klip WDECH">
-          <img id="yth" src="https://i.ytimg.com/vi/iJ7GuYJM8n0/maxresdefault.jpg" alt="" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/iJ7GuYJM8n0/hqdefault.jpg'">
+        <button class="ov" id="ov" aria-label="Odtwórz klip PARANOJE">
+          <img id="yth" src="https://i.ytimg.com/vi/hBkxmbLZ0vc/maxresdefault.jpg" alt="" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/hBkxmbLZ0vc/hqdefault.jpg'">
           <span class="pbtn"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z" fill="#fff"/></svg></span>
-          <span class="big"><small>pvtikozak · prod. DXNIEK</small>WDECH</span>
+          <span class="big"><small>pvtikozak · prod. DXNIEK</small>PARANOJE</span>
           <span class="dur" id="dur">2:25</span>
         </button>
       </div>
@@ -887,9 +887,9 @@ const CONTACT_EMAIL="wanisz3212@gmail.com";
  else{$("#spf").innerHTML=`<a class="spfb" href="${esc(SPOTIFY)}" target="_blank" rel="noopener" style="text-decoration:none"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1db954"/><path d="M6 9.2c4-1.2 8.6-.8 12 1.2M6.7 12.4c3.3-1 7-.6 9.8 1M7.4 15.4c2.6-.7 5.4-.4 7.6.8" stroke="#0b0708" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg><span><strong>Odtwarzacz Spotify</strong><br><span style="color:var(--mut)">Pojawi się tutaj na opublikowanej stronie. W podglądzie kliknij, żeby otworzyć profil.</span></span></a>`}}
 
 // najnowszy klip: kinowy ekran, własny play, poświata z kolorów klipu
-{const sc=$("#screen"),ov=$("#ov"),amb=$("#amb"),ac=amb.getContext("2d"),YT="iJ7GuYJM8n0";amb.width=48;amb.height=27;
+{const sc=$("#screen"),ov=$("#ov"),amb=$("#amb"),ac=amb.getContext("2d"),YT="hBkxmbLZ0vc";amb.width=48;amb.height=27;
  const pimg=new Image();pimg.crossOrigin="anonymous";pimg.onload=()=>ac.drawImage(pimg,0,0,48,27);pimg.src="https://i.ytimg.com/vi/"+YT+"/hqdefault.jpg";
- ov.addEventListener("click",()=>{try{stop()}catch(e){}if(FRAMED){$("#dur").textContent="Film zagra na petla.netlify.app";return}const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+YT+"?autoplay=1&rel=0&playsinline=1";f.title="pvtikozak – WDECH";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.id="mv";ov.before(f);sc.classList.add("playing")});
+ ov.addEventListener("click",()=>{try{stop()}catch(e){}if(FRAMED){$("#dur").textContent="Film zagra na petla.netlify.app";return}const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+YT+"?autoplay=1&rel=0&playsinline=1";f.title="pvtikozak – PARANOJE";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.id="mv";ov.before(f);sc.classList.add("playing")});
  if(!reduce){const tilt=()=>{const r=sc.getBoundingClientRect(),vh=innerHeight;let k=1-Math.min(Math.max((r.top-vh*.15)/(vh*.7),0),1);sc.style.setProperty("--rx",(14*(1-k)).toFixed(2)+"deg");sc.style.setProperty("--sc",(.9+.1*k).toFixed(3))};addEventListener("scroll",tilt,{passive:true});addEventListener("resize",tilt);tilt()}
  else{sc.style.setProperty("--rx","0deg");sc.style.setProperty("--sc","1")}}
 
@@ -907,7 +907,7 @@ window.__heroOn=true;try{new IntersectionObserver(es=>{window.__heroOn=es[0].isI
 {const r1=$("#hr1"),r2=$("#hr2");let a=0,v=0,ly=scrollY;
  if(r1&&!reduce){const tick=()=>{if(!window.__heroOn){ly=scrollY;requestAnimationFrame(tick);return}const y=scrollY;v+= (y-ly)*.02;ly=y;v*=.92;a+=.08+v;r1.setAttribute("transform",`rotate(${a} 300 300)`);r2.setAttribute("transform",`rotate(${-a*1.4} 300 300)`);requestAnimationFrame(tick)};tick()}}
 // drugi pasek w przeciwną stronę
-{const g2=["Wpadnij w pętlę","DXNIEK","pvtikozak","Młody Tomek","WDECH","Loop","Repeat","Rewind"];$("#mq2").innerHTML=[...g2,...g2].map(g=>`<span>${g}</span>`).join("")}
+{const g2=["Wpadnij w pętlę","DXNIEK","pvtikozak","Młody Tomek","PARANOJE","Loop","Repeat","Rewind"];$("#mq2").innerHTML=[...g2,...g2].map(g=>`<span>${g}</span>`).join("")}
 // kółko postępu przewijania
 {const pr=$("#prog");const up=()=>{const h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100;pr.style.setProperty("--p",p.toFixed(1));pr.classList.toggle("on",h.scrollTop>400)};addEventListener("scroll",up,{passive:true});up();
  pr.addEventListener("click",()=>scrollTo({top:0,behavior:reduce?"auto":"smooth"}))}
@@ -1060,7 +1060,7 @@ grid.addEventListener("pointermove",e=>{const c=e.target.closest(".ci");if(!c)re
  document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{const d=b.dataset.mode==="drum";P.classList.toggle("drum",d);document.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("on",x===b));$("#phint").textContent=d?"Klikaj pady albo klawisze 1–8, ułóż rytm i zapętl":"Graj myszką, palcem albo klawiszami A–K";if(!d)stopSeq()});
  $("#pcx").addEventListener("click",stopSeq);$("#pfab").addEventListener("click",()=>{if(!P.classList.contains("open"))stopSeq()})}
 // licznik do premiery
-{const $=q=>document.querySelector(q);const PREMIERE={title:"pvtikozak – PARANOJE (klip)",date:"2026-12-03T18:00:00+01:00",yt:"https://www.youtube.com/@pvtikozak"};
+{const $=q=>document.querySelector(q);const PREMIERE={title:"pvtikozak – PARANOJE (klip)",date:"2026-12-03T18:00:00+01:00",yt:"https://youtu.be/hBkxmbLZ0vc"};
  const T=new Date(PREMIERE.date);$("#ptitle").textContent=PREMIERE.title;
  $("#pdate").textContent=T.toLocaleString("pl-PL",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Warsaw"});
  const set=(id,v)=>{const el=$(id),s=String(v).padStart(2,"0");if(el.textContent!==s){el.textContent=s;el.classList.remove("tick");void el.offsetWidth;el.classList.add("tick")}};
