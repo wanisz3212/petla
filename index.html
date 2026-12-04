@@ -1184,5 +1184,48 @@ window.__crash=()=>{if(busy)return;busy=true;document.documentElement.style.over
  T(()=>{drop()},900);T(()=>{glOn=false;cancelAnimationFrame(raf);tm.forEach(clearTimeout);tm=[];document.body.style.transform="";document.body.style.filter="";C.classList.remove("on");B.classList.add("on");beep();typeLog();T(restore,9000)},2300)};
 fix.addEventListener("click",restore);addEventListener("keydown",e=>{if(busy&&B.classList.contains("on")&&(e.key==="Escape"||e.key==="Enter"))restore()})}
 </script>
+<style id="rage-skin">
+/* ===== ENRAGE v2 (test): ostrzej, surowiej ===== */
+:root{--bg:#070506;--v:#ff1f3d;--p:#b0001c;--l:#ff6b7d;--line:rgba(255,40,70,.18);--glass:rgba(255,255,255,.03)}
+body{background:#070506!important}
+body::after{content:"";position:fixed;inset:-50%;z-index:200;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite!important}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+/* ostre kształty */
+nav,.btn,.chip,.card,.qbox,.deck,.live,.dfil button,.search,.soc,.beat,.rel .cv,#chat .cbox,#pia .pbox,.pk,.buy a,.buy button,input,select,textarea,.dplaybtn,.dhint,#bsod button{border-radius:3px!important}
+nav{border:0!important;border-bottom:2px solid var(--v)!important;background:rgba(7,5,6,.82)!important;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,14px 100%)}
+nav a,nav button{border-radius:3px!important}
+#screen,#screen *,.tv,.cred div{border-radius:3px!important}
+nav ul .pill{border-radius:2px!important;background:rgba(255,31,61,.16)!important}
+.btn{clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);text-transform:uppercase;letter-spacing:.06em;font-size:14px!important;padding:0 30px!important;border:0!important}
+.btn:not(.fill){background:rgba(255,255,255,.06)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.btn:hover{animation:bshk .18s steps(2) 2!important}
+@keyframes bshk{0%{transform:translate(-2px,1px)}50%{transform:translate(2px,-1px)}100%{transform:none}}
+.btn.fill{background:var(--v)!important;box-shadow:0 0 0 0 transparent,8px 8px 0 -2px rgba(255,31,61,.25)!important}
+.card,.qbox{clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
+/* typografia */
+h2{text-transform:uppercase;letter-spacing:-.01em;position:relative}
+.head h2::before{content:"";display:block;width:64px;height:8px;margin-bottom:16px;background:var(--v);transform:skewX(-30deg);box-shadow:14px 0 0 -0px rgba(255,31,61,.35)}
+.grad{background:linear-gradient(90deg,#fff 0%,var(--l) 30%,var(--v) 70%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.hero h1{text-transform:uppercase;letter-spacing:-.02em}
+.tag2{text-transform:uppercase;letter-spacing:.18em;font-size:13px!important}
+.live{text-transform:uppercase;letter-spacing:.08em;font-size:12px!important}
+/* przekątne cięcia między sekcjami */
+.band{position:relative}
+.band::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--v) 20%,var(--v) 60%,transparent);transform:skewY(-1.2deg);opacity:.55}
+/* tło hero: wielki obrysowany napis */
+.hero::before{content:"ENRAGE";position:absolute;left:50%;bottom:-2vw;transform:translateX(-50%);font:800 clamp(90px,22vw,380px)/1 Unbounded,sans-serif;color:transparent;-webkit-text-stroke:1.5px rgba(255,31,61,.14);letter-spacing:-.02em;white-space:nowrap;pointer-events:none;z-index:0}
+.hero::after{content:"";position:absolute;left:-10%;right:-10%;bottom:18%;height:120px;background:linear-gradient(90deg,transparent,rgba(255,31,61,.12),transparent);transform:skewY(-6deg);pointer-events:none;z-index:0}
+.halo{opacity:.1!important}
+/* karty dyskografii i artystów */
+.rel .cv{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+.rel:hover .ri b{color:var(--v)}
+.soc{border:1px solid var(--line)!important}
+.chip.on,.dfil button.on{background:var(--v)!important;color:#fff!important;border-color:transparent!important}
+/* kursor i scrollbar */
+::selection{background:var(--v);color:#fff}
+html{scrollbar-color:var(--v) #070506}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#070506}::-webkit-scrollbar-thumb{background:var(--v)}
+@media(prefers-reduced-motion:reduce){body::after{animation:none!important}}
+</style>
 </body>
 </html>
