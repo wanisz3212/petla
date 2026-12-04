@@ -6,19 +6,21 @@
 <title>ENRAGE</title>
 <meta name="description" content="ENRAGE: DXNIEK, pvtikozak i Młody Tomek. Nowe numery, beaty na sprzedaż i na zamówienie, mix i mastering.">
 <meta name="theme-color" content="#0b0708">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.svg?v=enrage2" type="image/svg+xml">
+<link rel="icon" href="favicon.png?v=enrage2" type="image/png" sizes="64x64">
+<link rel="shortcut icon" href="favicon.png?v=enrage2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=enrage2">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ENRAGE">
 <meta property="og:title" content="ENRAGE – Wejdź w ENRAGE">
 <meta property="og:description" content="DXNIEK · pvtikozak · Młody Tomek. Nowe numery, beaty, mix i mastering.">
 <meta property="og:url" content="https://wanisz3212.github.io/petla/">
-<meta property="og:image" content="https://wanisz3212.github.io/petla/og.png">
+<meta property="og:image" content="https://wanisz3212.github.io/petla/og.png?v=enrage2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="pl_PL">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://wanisz3212.github.io/petla/og.png">
+<meta name="twitter:image" content="https://wanisz3212.github.io/petla/og.png?v=enrage2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -573,6 +575,10 @@ nav .cta.on{box-shadow:0 0 0 2px rgba(255,154,154,.55),0 0 24px -2px rgba(224,33
 #bsod pre b{color:#ff9a9a;font-weight:700}
 #bsod button{font:700 16px Manrope,sans-serif;padding:14px 26px;border-radius:999px;border:0;background:linear-gradient(135deg,var(--v),var(--p));color:#fff;cursor:pointer;box-shadow:0 14px 40px -12px rgba(224,33,58,.9)}
 #bsod .pc{margin-top:14px;font-size:13px;color:#8d7b7e}
+.logo .emark{width:30px;height:30px;display:inline-block;transition:transform .25s}
+.logo .emark svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 6px rgba(224,33,58,.55))}
+.logo:hover .emark{animation:eshk .35s steps(2) infinite!important}
+@keyframes eshk{0%{transform:translate(-1px,1px) rotate(-3deg)}50%{transform:translate(1px,-1px) rotate(3deg)}100%{transform:none}}
 </style>
 </head>
 <body>
@@ -583,7 +589,9 @@ nav .cta.on{box-shadow:0 0 0 2px rgba(255,154,154,.55),0 0 24px -2px rgba(224,33
 <div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
 <div id="glow" aria-hidden="true"></div>
 <nav>
-  <a class="logo" href="#top"><span class="inf"><svg viewBox="0 0 64 32" aria-hidden="true"><path class="inf-bg" d="M2 17H15L20 5L27 29L35 3L41 23L45 17H62"/><path class="inf-fg" pathLength="100" d="M2 17H15L20 5L27 29L35 3L41 23L45 17H62"/></svg></span>ENRAGE</a>
+  <a class="logo" href="#top"><span class="emark"><svg aria-hidden="true" viewBox="0 0 64 64"><defs><linearGradient id="neg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a9a"/><stop offset=".45" stop-color="#ff2a46"/><stop offset="1" stop-color="#a3122a"/></linearGradient><mask id="nem"><rect width="64" height="64" fill="#fff"/><g stroke="#000" stroke-width="2.6" stroke-linecap="round"><path d="M44 4L16 60"/><path d="M52 6L26 58"/><path d="M60 8L36 56"/></g></mask></defs>
+<g fill="url(#neg)" mask="url(#nem)"><path d="M17 9h11l-7.5 46H9.5z"/><path d="M27 9h30l-7 9H25.5z"/><path d="M23.6 27.5H47l-6 8H22.3z"/><path d="M20.6 46H52l-7 9H19.2z"/></g></svg>
+</span>ENRAGE</a>
   <ul><li><a href="#nowosc">Nowy numer</a></li><li><a href="#artysci">Artyści</a></li><li><a href="#uslugi">Mix i mastering</a></li><li><a href="#beaty">Beaty</a></li></ul>
   <a class="cta" href="#kontakt">Kontakt</a>
 </nav>
