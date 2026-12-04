@@ -686,7 +686,7 @@ nav .cta.on{box-shadow:0 0 0 2px rgba(255,154,154,.55),0 0 24px -2px rgba(224,33
 
 <section class="band" id="beaty">
   <div class="wrap">
-    <div class="head rv"><div><h2>Beaty <span class="grad">od DXNIEKA</span></h2><p>Wybrane beaty z jego profilu na BeatStars. Kliknij, żeby posłuchać i kupić licencję, albo napisz w sprawie beatu na zamówienie.</p></div></div>
+    <div class="head rv"><div><h2>Beaty <span class="grad">od DXNIEK</span></h2><p>Wybrane beaty z jego profilu na BeatStars. Kliknij, żeby posłuchać i kupić licencję, albo napisz w sprawie beatu na zamówienie.</p></div></div>
     <div class="beats" id="beats"></div>
   </div>
 </section>
@@ -877,7 +877,7 @@ document.addEventListener("click",e=>{
   const o=e.target.closest("[data-open]");if(o)return open(+o.dataset.open);
   if(e.target.closest(".x")||e.target===dlg)return dlg.close();
   const p2=e.target.closest("[data-play2]");if(p2){const b=document.querySelector(`[data-play="a${p2.dataset.play2}"]`);if(b)play("a"+p2.dataset.play2,b);return}
-  const by=e.target.closest("[data-buy]");if(by){const b=BEATS[+by.dataset.buy];openChat("Beat",b.t,`Pytanie o beat „${b.t}” od DXNIEKA.`);setTimeout(()=>$("#fn").focus({preventScroll:true}),600);return}
+  const by=e.target.closest("[data-buy]");if(by){const b=BEATS[+by.dataset.buy];openChat("Beat",b.t,`Pytanie o beat „${b.t}” od DXNIEK.`);setTimeout(()=>$("#fn").focus({preventScroll:true}),600);return}
   const bk=e.target.closest("[data-book]");if(bk){dlg.close();openChat("Współpraca z artystą",ARTISTS[+bk.dataset.book].name);setTimeout(()=>$("#fn").focus({preventScroll:true}),600)}
 });
 
@@ -887,7 +887,7 @@ $("#pk").innerHTML=PACKAGES.map(p=>`<article class="rv"><div class="ic"><svg vie
 const extIco='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>';
 $("#beats").innerHTML=BEATS.map((b,i)=>`<div class="beat rv"><div class="cov"><span class="num">${String(i+1).padStart(2,"0")}</span><span class="vin"></span>${b.drive?`<button class="play" type="button" data-drive="${esc(b.drive)}" data-bt="${esc(b.t)}" aria-label="Posłuchaj beatu ${esc(b.t)}">${playIco}</button>`:`<a class="play" href="${esc(b.url)}" target="_blank" rel="noopener" aria-label="Posłuchaj beatu ${esc(b.t)} na BeatStars">${extIco}</a>`}</div>
   <div class="inf"><h3>„${esc(b.t)}”</h3><small>${esc(b.type)}</small><div class="bpm">${b.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div></div>
-  <div class="buy"><a class="ex" href="${esc(b.url)}" target="_blank" rel="noopener">Kup · ${esc(b.price)}</a><button data-buy="${i}">Zapytaj</button></div></div>`).join("")+`<div class="bsall rv"><a class="btn fill" href="${esc(BEATSTARS)}" target="_blank" rel="noopener">Wszystkie beaty DXNIEKA na BeatStars</a></div>`;
+  <div class="buy"><a class="ex" href="${esc(b.url)}" target="_blank" rel="noopener">Kup · ${esc(b.price)}</a><button data-buy="${i}">Zapytaj</button></div></div>`).join("")+`<div class="bsall rv"><a class="btn fill" href="${esc(BEATSTARS)}" target="_blank" rel="noopener">Wszystkie beaty DXNIEK na BeatStars</a></div>`;
 // pływający czat-formularz
 const CONTACT_EMAIL="wanisz3212@gmail.com";
 {const ch=$("#chat"),fab=$("#cfab");
